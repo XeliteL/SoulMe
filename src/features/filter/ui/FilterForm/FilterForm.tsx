@@ -21,7 +21,7 @@ import { statusKeys, statusOptions } from "../../config/statusOptions"
 import { buildFilterHref } from "../../lib/buildFilterHref"
 import type { Filter } from "../../model/filterSchema"
 import CheckboxFieldset from "./components/CheckboxFieldset"
-import FilterOptionsPanel from "./components/FilterOptionsPanel"
+import FilterSlide from "./components/FilterSlide"
 import Help from "./components/Help"
 import PanelButton from "./components/PanelButton"
 import RandomAnimeButton from "./components/RandomAnimeButton"
@@ -203,50 +203,38 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
           />
         </div>
       </div>
-      <div
-        className={classNames("filter-form__panel-slide", {
-          "filter-form__panel-slide--active": screen === "genres",
-        })}
-        inert={screen !== "genres"}
-      >
-        <FilterOptionsPanel
-          label="Жанры"
-          options={genreKeys.map((id) => ({
-            id,
-            label: genreLabels[id],
-            state: genreStates[id] ?? "none",
-            setState: (state) =>
-              setGenreStates((current) => ({ ...current, [id]: state })),
-          }))}
-          placeholder="жанрам"
-          isStrict={isGenreStrict}
-          onBack={() => setScreen("main")}
-          onReset={() => setGenreStates({})}
-          onStrictChange={setIsGenreStrict}
-        />
-      </div>
-      <div
-        className={classNames("filter-form__panel-slide", {
-          "filter-form__panel-slide--active": screen === "tags",
-        })}
-        inert={screen !== "tags"}
-      >
-        <FilterOptionsPanel
-          label="Теги"
-          options={tagKeys.map((id) => ({
-            id,
-            label: tagLabels[id],
-            state: tagStates[id] ?? "none",
-            setState: (state) =>
-              setTagStates((current) => ({ ...current, [id]: state })),
-          }))}
-          placeholder="тегам"
-          isStrict={isTagStrict}
-          onBack={() => setScreen("main")}
-          onReset={() => setTagStates({})}
-          onStrictChange={setIsTagStrict}
-        />
-      </div>
+      <FilterSlide
+        isActive={screen === "genres"}
+        label="Жанры"
+        options={genreKeys.map((id) => ({
+          id,
+          label: genreLabels[id],
+          state: genreStates[id] ?? "none",
+          setState: (state) =>
+            setGenreStates((current) => ({ ...current, [id]: state })),
+        }))}
+        placeholder="жанрам"
+        isStrict={isGenreStrict}
+        onBack={() => setScreen("main")}
+        onReset={() => setGenreStates({})}
+        onStrictChange={setIsGenreStrict}
+      />
+      <FilterSlide
+        isActive={screen === "tags"}
+        label="Теги"
+        options={tagKeys.map((id) => ({
+          id,
+          label: tagLabels[id],
+          state: tagStates[id] ?? "none",
+          setState: (state) =>
+            setTagStates((current) => ({ ...current, [id]: state })),
+        }))}
+        placeholder="тегам"
+        isStrict={isTagStrict}
+        onBack={() => setScreen("main")}
+        onReset={() => setTagStates({})}
+        onStrictChange={setIsTagStrict}
+      />
     </form>
   )
 }

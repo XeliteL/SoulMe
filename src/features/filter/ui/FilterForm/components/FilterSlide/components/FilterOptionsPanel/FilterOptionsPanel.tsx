@@ -5,9 +5,9 @@ import Button from "@/shared/ui/Button"
 import Icon from "@/shared/ui/Icon"
 import TristateCheckbox, { type TriState } from "@/shared/ui/TristateCheckbox"
 
-import { normalizeQuery } from "../../../../lib/normalizeQuery"
-import Help from "../../components/Help"
-import PanelButton from "../../components/PanelButton"
+import { normalizeQuery } from "../../../../../../lib/normalizeQuery"
+import Help from "../../../Help"
+import PanelButton from "../../../PanelButton"
 
 import "./FilterOptionsPanel.scss"
 

@@ -1,0 +1,13 @@
+.filter-slide {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+
+  &--active {
+    transform: translateX(0);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform var(--transition-duration-longer) ease;
+  }
+}
