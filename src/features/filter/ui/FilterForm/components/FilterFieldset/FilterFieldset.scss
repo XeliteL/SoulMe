@@ -1,0 +1,11 @@
+.filter-fieldset {
+  &__legend {
+    display: inline-flex;
+    align-items: center;
+    gap: fluid(6, 4);
+  }
+
+  &__children {
+    padding-block-start: fluid(4, 2);
+  }
+}

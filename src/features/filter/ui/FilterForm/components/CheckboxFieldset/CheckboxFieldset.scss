@@ -1,0 +1,16 @@
+.checkbox-fieldset {
+  &__list {
+    --checkboxSize: 18px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: fluid(4, 2);
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: fluid(6, 4);
+  }
+}
