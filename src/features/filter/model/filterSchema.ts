@@ -22,6 +22,15 @@ const list = <T extends string>(values: readonly T[]) =>
     .transform((items) => (items.length > 0 ? items : undefined))
     .optional()
 
+const removeExcluded = <T extends string>(
+  included: readonly T[] | undefined,
+  excluded: readonly T[] | undefined,
+) => {
+  const remaining = included?.filter((value) => !excluded?.includes(value))
+
+  return remaining?.length ? remaining : undefined
+}
+
 const MIN_YEAR = 1959
 export const SEARCH_MAX_LENGTH = 100
 
@@ -97,6 +106,8 @@ export const parseFilter = (
 
   return {
     ...filter,
+    genre: removeExcluded(filter.genre, filter.excludeGenre),
+    tag: removeExcluded(filter.tag, filter.excludeTag),
     yearFrom,
     yearTo,
     durationFrom,
