@@ -34,7 +34,9 @@ describe("FilterForm", () => {
     await user.clear(year)
     await user.type(year, "2020")
 
-    await user.click(main.getByRole("button", { name: "Жанры" }))
+    await user.click(
+      main.getByRole("button", { name: "Жанры · выбрано: 1, исключено: 1" }),
+    )
     const genreRegion = screen.getByRole("region", { name: "Жанры" })
     expect(genreRegion.closest("[inert]")).toBeNull()
     const genres = within(genreRegion)
@@ -48,7 +50,7 @@ describe("FilterForm", () => {
     expect(genreRegion.closest("[inert]")).not.toBeNull()
     expect(year).toHaveValue(2020)
 
-    await user.click(main.getByRole("button", { name: "Теги" }))
+    await user.click(main.getByRole("button", { name: /^Теги/ }))
     const tags = within(screen.getByRole("region", { name: "Теги" }))
     expect(
       tags.getByRole("button", { name: /Обязательно посмотрите, включено/ }),
@@ -63,7 +65,7 @@ describe("FilterForm", () => {
     await user.click(tags.getByRole("button", { name: "Теги" }))
 
     expect(year).toHaveValue(2020)
-    await user.click(main.getByRole("button", { name: "Жанры" }))
+    await user.click(main.getByRole("button", { name: /^Жанры/ }))
     expect(
       genres.getByRole("button", { name: /Комедия, включено/ }),
     ).toBeInTheDocument()
@@ -98,7 +100,7 @@ describe("FilterForm", () => {
       "/anime/filter?sort=title&order=desc&view=list",
     )
 
-    await user.click(main.getByRole("button", { name: "Жанры" }))
+    await user.click(main.getByRole("button", { name: /^Жанры/ }))
     const genreRegion = screen.getByRole("region", { name: "Жанры" })
     expect(genreRegion.closest("[inert]")).toBeNull()
     const genres = within(genreRegion)
@@ -116,7 +118,7 @@ describe("FilterForm", () => {
     await user.click(genres.getByRole("button", { name: "Выбрать" }))
     expect(genreRegion.closest("[inert]")).not.toBeNull()
 
-    await user.click(main.getByRole("button", { name: "Теги" }))
+    await user.click(main.getByRole("button", { name: /^Теги/ }))
     const tags = within(screen.getByRole("region", { name: "Теги" }))
     expect(
       tags.getByRole("button", { name: "Строгое совпадение", pressed: false }),
