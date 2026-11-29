@@ -328,7 +328,12 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
           />
         </div>
       </div>
-      {screen === "genres" && (
+      <div
+        className={classNames("filter-form__panel-slide", {
+          "filter-form__panel-slide--active": screen === "genres",
+        })}
+        inert={screen !== "genres"}
+      >
         <FilterOptionsPanel
           label="Жанры"
           options={genreKeys.map((id) => ({
@@ -344,8 +349,13 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
           onReset={() => setGenreStates({})}
           onStrictChange={setIsGenreStrict}
         />
-      )}
-      {screen === "tags" && (
+      </div>
+      <div
+        className={classNames("filter-form__panel-slide", {
+          "filter-form__panel-slide--active": screen === "tags",
+        })}
+        inert={screen !== "tags"}
+      >
         <FilterOptionsPanel
           label="Теги"
           options={tagKeys.map((id) => ({
@@ -361,7 +371,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
           onReset={() => setTagStates({})}
           onStrictChange={setIsTagStrict}
         />
-      )}
+      </div>
     </form>
   )
 }

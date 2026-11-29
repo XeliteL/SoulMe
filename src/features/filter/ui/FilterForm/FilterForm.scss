@@ -1,9 +1,30 @@
 .filter-form {
   position: relative;
-  padding: fluid(15, 10);
+  overflow: clip;
 
-  &__main--inactive {
-    visibility: hidden;
+  &__main,
+  &__panel-slide {
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--transition-duration-longer) ease;
+    }
+  }
+
+  &__main {
+    padding: fluid(15, 10);
+
+    &--inactive {
+      transform: translateX(-100%);
+    }
+  }
+
+  &__panel-slide {
+    position: absolute;
+    inset: 0;
+    transform: translateX(100%);
+
+    &--active {
+      transform: translateX(0);
+    }
   }
 
   &__button-container {
