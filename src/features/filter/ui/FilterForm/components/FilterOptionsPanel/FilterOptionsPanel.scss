@@ -116,16 +116,6 @@
     }
   }
 
-  &__help {
-    & .help__panel {
-      inset-block: 100% auto;
-    }
-
-    & .help__icon {
-      --iconSize: #{fluid(24, 20)};
-    }
-  }
-
   &__list {
     display: flex;
     flex-direction: column;

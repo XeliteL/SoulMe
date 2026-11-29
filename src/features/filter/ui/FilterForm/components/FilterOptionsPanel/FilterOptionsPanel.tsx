@@ -97,6 +97,7 @@ const FilterOptionsPanel = ({
           className="filter-options-panel__help"
           label="Строгое совпадение"
           variant="solo"
+          placement="bottom"
           text="В выдаче будут тайтлы со всеми отмеченными плюсом вариантами. Варианты с минусом исключаются."
         />
       </div>
