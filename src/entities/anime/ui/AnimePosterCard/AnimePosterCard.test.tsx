@@ -1,0 +1,66 @@
+import { afterEach, beforeEach, expect, it, vi } from "vitest"
+
+import type { Anime } from "../../model/types"
+import AnimePosterCard from "./AnimePosterCard"
+
+import { cleanup, render, screen, within } from "@testing-library/react"
+
+const film = {
+  kind: "anime",
+  id: "sample-film",
+  title: "Тестовый фильм",
+  originalTitle: "Sample Film",
+  description: "Описание фильма",
+  ageRating: "pg-13",
+  genres: ["comedy", "drama"],
+  imgSrc: "/images/anime/akira.webp",
+  views: 0,
+  rating: { value: 8, reviewsCount: 10 },
+  type: "film",
+  status: "released",
+  released: { dateTime: "2024-05-10", label: "10 мая" },
+  duration: 125,
+} satisfies Anime
+
+beforeEach(() => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      disconnect() {}
+    },
+  )
+})
+
+afterEach(() => {
+  cleanup()
+  vi.unstubAllGlobals()
+})
+
+it("links the poster title and displays the anime type", () => {
+  render(<AnimePosterCard {...film} />)
+
+  const heading = screen.getByRole("heading", { name: "Тестовый фильм" })
+  expect(within(heading).getByRole("link")).toHaveAttribute(
+    "href",
+    "/anime/sample-film",
+  )
+  expect(screen.getByText("Фильм", { exact: true })).toBeInTheDocument()
+})
+
+it("renders the preview details and forwards its action", () => {
+  render(
+    <AnimePosterCard
+      {...film}
+      actions={<button type="button">Добавить в список</button>}
+    />,
+  )
+
+  expect(screen.getByText("Sample Film")).toBeInTheDocument()
+  expect(screen.getByText("Описание фильма")).toBeInTheDocument()
+  expect(screen.getByText("2024")).toBeInTheDocument()
+  expect(screen.getByText("2ч 5мин")).toBeInTheDocument()
+  expect(
+    screen.getByText("Добавить в список", { selector: "button" }),
+  ).toBeInTheDocument()
+})
