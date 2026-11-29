@@ -37,6 +37,30 @@ describe("parseFilter", () => {
     ).toEqual({ genre: ["action"] })
   })
 
+  it("при конфликте убирает исключённый жанр из списка включённых", () => {
+    expect(
+      parseFilter({
+        genre: ["comedy", "drama"],
+        excludeGenre: "comedy",
+        match: "all",
+      }),
+    ).toEqual({
+      genre: ["drama"],
+      excludeGenre: ["comedy"],
+      match: "all",
+    })
+  })
+
+  it("оставляет только исключение, если все включённые теги исключены", () => {
+    const filter = parseFilter({
+      tag: "must-watch",
+      excludeTag: "must-watch",
+    })
+
+    expect(filter.tag).toBeUndefined()
+    expect(filter.excludeTag).toEqual(["must-watch"])
+  })
+
   it("принимает годы только в допустимых границах", () => {
     const now = new Date("2026-06-01")
 

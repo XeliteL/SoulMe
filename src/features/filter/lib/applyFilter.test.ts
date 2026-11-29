@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 
 import type { Anime } from "@/entities/anime"
 
+import { parseFilter } from "../model/filterSchema"
 import { applyFilter } from "./applyFilter"
 
 const base = {
@@ -77,6 +78,51 @@ describe("applyFilter", () => {
     expect(ids(applyFilter(items, { status: ["recent"] }, now))).toEqual([
       "film",
     ])
+  })
+
+  it("применяет строгий режим каждой группы независимо", () => {
+    const taggedAnnouncement: Anime = { ...announced, tags: ["must-watch"] }
+    const untaggedComedy: Anime = { ...film, genres: ["comedy"] }
+    const candidates = [serial, taggedAnnouncement, untaggedComedy]
+    const filter = parseFilter({
+      genre: ["action", "comedy"],
+      tag: "must-watch",
+      tagMatch: "all",
+    })
+
+    expect(ids(applyFilter(candidates, filter, now))).toEqual([
+      "serial",
+      "announced",
+    ])
+    expect(
+      ids(applyFilter(candidates, { ...filter, match: "all" }, now)),
+    ).toEqual(["serial"])
+    expect(
+      ids(applyFilter(candidates, { genre: ["comedy"], match: "all" }, now)),
+    ).toEqual(["serial", "announced", "film"])
+  })
+
+  it("применяет исключения в обычном и строгом режимах, включая конфликт в URL", () => {
+    expect(
+      ids(
+        applyFilter(
+          items,
+          { excludeGenre: ["drama"], excludeTag: ["must-watch"] },
+          now,
+        ),
+      ),
+    ).toEqual(["announced"])
+
+    const filter = parseFilter({
+      genre: ["comedy", "drama"],
+      excludeGenre: "comedy",
+      match: "all",
+      tag: "must-watch",
+      excludeTag: "must-watch",
+      tagMatch: "all",
+    })
+
+    expect(ids(applyFilter(items, filter, now))).toEqual(["film"])
   })
 
   it("по сериям пропускает тайтлы без episodes", () => {
