@@ -1,7 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useTransition } from "react"
 import classNames from "classnames"
+import Form from "next/form"
+import { useRouter } from "next/navigation"
 
 import {
   ageRatingKeys,
@@ -38,6 +40,7 @@ interface FilterFormProps {
 const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
   const maxYear = new Date().getFullYear() + 1
   const preservedKeys = ["view", "sort", "order", "search"] as const
+  const router = useRouter()
   const [screen, setScreen] = useState<"main" | "genres" | "tags">("main")
   const [genreStates, setGenreStates] = useState(() =>
     createOptionStates(filter.genre, filter.excludeGenre),
@@ -47,9 +50,32 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
   )
   const [isGenreStrict, setIsGenreStrict] = useState(filter.match === "all")
   const [isTagStrict, setIsTagStrict] = useState(filter.tagMatch === "all")
+  const [isPending, startTransition] = useTransition()
 
   return (
-    <form className="filter-form">
+    <Form
+      className={classNames("filter-form", {
+        "filter-form--pending": isPending,
+      })}
+      action="/anime/filter"
+      onSubmit={(event) => {
+        event.preventDefault()
+
+        const params = new URLSearchParams()
+        for (const [name, value] of new FormData(event.currentTarget)) {
+          if (typeof value === "string" && value !== "") {
+            params.append(name, value)
+          }
+        }
+
+        const query = params.toString()
+        startTransition(() => {
+          router.push(query ? `/anime/filter?${query}` : "/anime/filter", {
+            scroll: false,
+          })
+        })
+      }}
+    >
       {preservedKeys.map((name) => {
         const value = filter[name]
 
@@ -230,7 +256,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         onReset={() => setTagStates({})}
         onStrictChange={setIsTagStrict}
       />
-    </form>
+    </Form>
   )
 }
 

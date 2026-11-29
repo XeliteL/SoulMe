@@ -94,7 +94,8 @@
     }
   }
 
-  &__results:has(.search-field--pending) &__titles {
+  &__results:has(.search-field--pending) &__titles,
+  &:has(.filter-form--pending) &__titles {
     opacity: 0.5;
     transition-delay: 150ms;
   }
