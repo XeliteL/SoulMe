@@ -117,6 +117,13 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
           />
           <RangeFieldset
             legend="Длительность, мин"
+            help={
+              <Help
+                label="Пояснение к диапозону выбора времени тайтла"
+                variant="solo"
+                text="Применяется только к тайтлам с указанной длительностью"
+              />
+            }
             names={["durationFrom", "durationTo"]}
             ariaLabels={[
               "Длительность от, в минутах",
