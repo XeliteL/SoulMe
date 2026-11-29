@@ -14,7 +14,6 @@ import {
   typeLabels,
 } from "@/entities/anime"
 import Button from "@/shared/ui/Button"
-import type { TriState } from "@/shared/ui/TristateCheckbox"
 
 import { episodeRangeKeys, episodeRanges } from "../../config/episodeRanges"
 import { statusKeys, statusOptions } from "../../config/statusOptions"
@@ -26,21 +25,10 @@ import Help from "./components/Help"
 import PanelButton from "./components/PanelButton"
 import RandomAnimeButton from "./components/RandomAnimeButton"
 import RangeFieldset from "./components/RangeFieldset"
+import { createOptionStates } from "./lib/createOptionStates"
 import { renderOptionInputs } from "./lib/renderOptionInputs"
 
 import "./FilterForm.scss"
-
-function createOptionStates<T extends string>(
-  included: readonly T[] = [],
-  excluded: readonly T[] = [],
-): Partial<Record<T, TriState>> {
-  const states: Partial<Record<T, TriState>> = {}
-
-  for (const id of included) states[id] = "include"
-  for (const id of excluded) states[id] = "exclude"
-
-  return states
-}
 
 interface FilterFormProps {
   animeIds: string[]
