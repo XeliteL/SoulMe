@@ -3,7 +3,7 @@
 
   column-gap: 5px;
   padding: 6px 10px;
-  font-size: fluid-to-laptop(18, 12);
+  font-size: fluid-to-laptop(18, 14);
   font-weight: 500;
   line-height: 1;
   color: var(--color-gray-60);
@@ -17,20 +17,30 @@
   }
 
   &--accent,
-  &--accent-round {
+  &--accent-round,
+  &--favorite {
     width: max-content;
     color: var(--color-white);
     background-color: var(--color-turquoise-45);
     border: none;
-    border-radius: var(--border-radius-xxs);
+    border-radius: var(--border-radius-xs);
 
     @include laptop {
-      border-radius: var(--border-radius-xxxs);
+      border-radius: var(--border-radius-xxs);
     }
   }
 
   &--accent-round {
     border-radius: 100px;
+  }
+
+  &--favorite {
+    padding: fluid(5, 2);
+    background-color: var(--color-pink);
+
+    .badge__icon.icon {
+      --iconSize: 18px;
+    }
   }
 
   &__icon {

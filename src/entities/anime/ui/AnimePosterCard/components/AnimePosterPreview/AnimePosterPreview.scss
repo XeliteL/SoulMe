@@ -1,0 +1,61 @@
+.anime-poster-preview {
+  display: grid;
+  gap: fluid(10, 6);
+  width: fluid(350, 300);
+  padding-block: fluid(10, 6);
+  background-color: var(--color-black-06);
+  border: var(--border);
+  border-radius: var(--border-radius-m);
+
+  &__header {
+    display: grid;
+    gap: fluid(6, 4);
+    padding-inline: fluid(10, 6);
+    line-height: 1;
+  }
+
+  &__title {
+    font-size: fluid(20, 16);
+  }
+
+  &__original-title {
+    font-size: fluid(16, 14);
+  }
+
+  &__info {
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: fluid(20, 10);
+    padding: fluid(10, 6) fluid(20, 10);
+    background-color: var(--color-black-08);
+
+    &-item {
+      display: grid;
+      justify-content: center;
+      align-content: center;
+      gap: fluid(8, 4);
+      line-height: 1;
+      text-align: center;
+      text-wrap: nowrap;
+    }
+  }
+
+  &__value {
+    color: var(--color-white);
+  }
+
+  &__description {
+    padding: 0 fluid(10, 6);
+    color: var(--color-white);
+  }
+
+  &__tags {
+    padding-inline: fluid(10, 6);
+  }
+
+  &__actions {
+    width: 100%;
+    padding: 0 fluid(10, 6);
+  }
+}

@@ -1,4 +1,4 @@
-import { HTMLAttributeAnchorTarget, MouseEventHandler } from "react"
+import { HTMLAttributeAnchorTarget, MouseEventHandler, type Ref } from "react"
 import classNames from "classnames"
 import Link from "next/link"
 
@@ -13,13 +13,18 @@ interface ButtonProps {
   name?: string
   value?: string
   target?: HTMLAttributeAnchorTarget
-  variant?: "" | "transparent" | "black-10" | "black-06"
+  variant?: "" | "transparent" | "black-10" | "black-08" | "black-06"
   label?: string
+  mobileLabel?: string
   isLabelHidden?: boolean
+  isPressed?: boolean
   iconName?: IconName
   iconPosition?: "before" | "after"
   hasFillIcon?: boolean
   disabled?: boolean
+  isExpanded?: boolean
+  controls?: string
+  ref?: Ref<HTMLButtonElement>
   onClick?: MouseEventHandler<HTMLButtonElement>
 }
 
@@ -32,11 +37,16 @@ const Button = ({
   value,
   variant = "",
   label,
+  mobileLabel,
   isLabelHidden = false,
+  isPressed,
   iconName,
   iconPosition = "before",
   hasFillIcon,
   disabled,
+  isExpanded,
+  controls,
+  ref,
   onClick,
 }: ButtonProps) => {
   const title = isLabelHidden ? label : undefined
@@ -55,7 +65,18 @@ const Button = ({
   const content = (
     <>
       {iconPosition === "before" && iconComponent}
-      {!isLabelHidden && <span className="button__label">{label}</span>}
+      {!isLabelHidden && (
+        <span className="button__label">
+          {mobileLabel ? (
+            <>
+              <span className="hidden-mobile">{label}</span>
+              <span className="visible-mobile">{mobileLabel}</span>
+            </>
+          ) : (
+            label
+          )}
+        </span>
+      )}
       {iconPosition === "after" && iconComponent}
     </>
   )
@@ -65,7 +86,11 @@ const Button = ({
       <button
         type={type}
         disabled={disabled}
+        aria-expanded={isExpanded}
+        aria-controls={controls}
         onClick={onClick}
+        ref={ref}
+        aria-pressed={isPressed}
         {...commonProps}
       >
         {content}

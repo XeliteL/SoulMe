@@ -2,7 +2,9 @@
   --color-white: #fff;
   --color-black: #000;
   --color-red: #ff2a2a;
+  --color-pink: #f66;
 
+  --color-turquoise-40: #00695c;
   --color-turquoise-45: #00786a;
   --color-turquoise-50: #009688;
   --color-turquoise-55: #23b9ab;
@@ -36,7 +38,8 @@
   --border-width-s: 2px;
   --border-width-m: 3px;
   --border-width-l: 4px;
-  --border-width-xl: 6px;
+  --border-width-xl: 5px;
+  --border-width-xxl: 6px;
 
   --border-radius-xl: 14px;
   --border-radius-l: 12px;
@@ -55,7 +58,7 @@
   --container-padding-x: 16px;
 
   --section-padding-y: #{fluid(50, 20)};
-  --section-padding-x: #{fluid(100, 16)};
+  --section-padding-x: #{fluid(180, 16)};
 
   --transition-duration: 0.2s;
   --transition-duration-longer: 0.4s;

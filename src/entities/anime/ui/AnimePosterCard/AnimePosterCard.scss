@@ -1,0 +1,117 @@
+.anime-poster-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  row-gap: fluid(8, 4);
+
+  @include hover {
+    .anime-poster-card__title {
+      color: var(--color-turquoise-50);
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 162 / 226;
+    object-fit: cover;
+
+    &-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--border-radius-s);
+
+      @include laptop {
+        border-radius: var(--border-radius-xs);
+      }
+    }
+  }
+
+  &__description {
+    display: grid;
+    gap: fluid(2, 1);
+  }
+
+  &__title {
+    line-height: 1;
+    transition: color var(--transition-duration);
+  }
+
+  &__link {
+    @include line-clamp(2);
+
+    color: inherit;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include focus-visible;
+      }
+    }
+  }
+
+  &__type {
+    color: var(--color-gray-60);
+    font-size: 14px;
+  }
+
+  .anime-poster-preview {
+    display: none;
+  }
+
+  @supports (anchor-scope: --a) and (position-area: right) {
+    @media (hover: hover) {
+      anchor-name: --poster-card;
+      anchor-scope: --poster-card;
+
+      .anime-poster-preview {
+        @include hide;
+
+        position: fixed;
+        position-anchor: --poster-card;
+        position-area: right span-bottom;
+        position-try-fallbacks: flip-inline;
+        z-index: 50;
+        display: grid;
+        margin-inline-start: fluid(8, 4);
+        transition:
+          opacity var(--transition-duration) 150ms,
+          visibility 0s calc(150ms + var(--transition-duration));
+
+        &::before {
+          content: "";
+          position: absolute;
+          inset-block: 0;
+          inset-inline: calc(-1 * #{fluid(8, 4)});
+          z-index: -1;
+        }
+      }
+
+      &:hover .anime-poster-preview {
+        @include show;
+
+        transition:
+          opacity var(--transition-duration) 300ms,
+          visibility 0s 300ms;
+      }
+
+      &:is(
+          :has(:focus-visible),
+          :has(.anime-poster-preview__actions [aria-expanded="true"])
+        )
+        .anime-poster-preview {
+        @include show;
+
+        transition-delay: 0s;
+      }
+    }
+  }
+}

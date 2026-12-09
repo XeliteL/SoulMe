@@ -1,3 +1,4 @@
+import classNames from "classnames"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -9,12 +10,19 @@ import {
 import Badge from "@/shared/ui/Badge"
 import RatingView from "@/shared/ui/RatingView"
 
-import type { Anime } from "../../model/types"
+import { statusLabels } from "../../config/statusLabels"
+import { getAnimeHref } from "../../lib/getHref"
+import type { Anime, AnimeStatus } from "../../model/types"
 
 import "./AnimeCard.scss"
 
-const IMAGE_WIDTH = 116
-const IMAGE_HEIGHT = 124
+const IMAGE_WIDTH = 200
+const IMAGE_HEIGHT = 225
+const RELEASE_PREFIX: Record<AnimeStatus, string> = {
+  announced: "Выйдет",
+  ongoing: "Выходит с",
+  released: "Вышел",
+}
 
 type AnimeCardProps = Anime & {
   showReleaseDate?: boolean
@@ -22,49 +30,69 @@ type AnimeCardProps = Anime & {
 }
 
 const AnimeCard = ({
+  id,
   title,
   imgSrc,
   views,
   released,
   rating,
-  href,
   showReleaseDate,
   showRating,
+  status,
   ...rest
 }: AnimeCardProps) => {
   const duration =
-    rest.type === "film"
+    "duration" in rest
       ? formatDuration(rest.duration, "ru")
-      : pluralize(
-          rest.episodes,
-          { one: "серия", few: "серии", many: "серий", other: "серии" },
-          "ru",
-        )
+      : "episodes" in rest
+        ? pluralize(
+            rest.episodes,
+            { one: "серия", few: "серии", many: "серий", other: "серии" },
+            "ru",
+          )
+        : undefined
+
+  const isViewsShown = !showReleaseDate && !showRating
 
   return (
-    <Link className="anime-card" href={href} title={title}>
+    <Link className="anime-card" href={getAnimeHref(id)} title={title}>
       <h3 className="visually-hidden">{title}</h3>
-      <Image
-        className="anime-card__image"
-        src={imgSrc}
-        width={IMAGE_WIDTH}
-        height={IMAGE_HEIGHT}
-        sizes="(max-width: 767px) 50vw, 20vw"
-        alt=""
-      />
-      <div className="anime-card__body">
+      <div className="anime-card__image-container">
+        <Image
+          className="anime-card__image"
+          src={imgSrc}
+          width={IMAGE_WIDTH}
+          height={IMAGE_HEIGHT}
+          sizes="(max-width: 767px) 50vw, 20vw"
+          alt=""
+        />
+      </div>
+      <div
+        className={classNames("anime-card__body", {
+          "anime-card__body--views": isViewsShown,
+        })}
+      >
         {showReleaseDate ? (
           <Badge className="anime-card__released-badge">
-            Вышел <time dateTime={released.dateTime}>{released.label}</time>
+            {released ? (
+              <>
+                <span className="hidden-tablet">{RELEASE_PREFIX[status]} </span>
+                <time dateTime={released.dateTime}>{released.label}</time>
+              </>
+            ) : (
+              statusLabels.announced
+            )}
           </Badge>
         ) : (
           <>
             {duration && (
               <Badge iconName="duration" iconLabel="Длительность" hasFillIcon>
-                {rest.type === "serial" ? (
+                {"episodes" in rest ? (
                   <>
-                    <span className="hidden-mobile">{duration}</span>
-                    <span className="visible-mobile">{rest.episodes} сер.</span>
+                    <span className="anime-card__full">{duration}</span>
+                    <span className="anime-card__short">
+                      {rest.episodes} сер.
+                    </span>
                   </>
                 ) : (
                   duration

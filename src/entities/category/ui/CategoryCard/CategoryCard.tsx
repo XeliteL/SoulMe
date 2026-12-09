@@ -11,7 +11,8 @@ import "./CategoryCard.scss"
 const IMAGE_WIDTH = 116
 const IMAGE_HEIGHT = 124
 
-type CategoryCardProps = Category & {
+type CategoryCardProps = Omit<Category, "filter"> & {
+  href: string
   badge?: string
 }
 
@@ -25,16 +26,17 @@ const CategoryCard = ({
     <Link className="category-card" href={href}>
       <div className="category-card__images">
         {images.map((imgSrc) => (
-          <Image
-            className="category-card__image"
-            src={imgSrc}
-            width={IMAGE_WIDTH}
-            height={IMAGE_HEIGHT}
-            sizes="(max-width: 767px) 25vw, 10vw"
-            quality={82}
-            alt=""
-            key={imgSrc}
-          />
+          <div className="category-card__image-wrapper" key={imgSrc}>
+            <Image
+              className="category-card__image"
+              src={imgSrc}
+              width={IMAGE_WIDTH}
+              height={IMAGE_HEIGHT}
+              sizes="(max-width: 767px) 25vw, 10vw"
+              quality={82}
+              alt=""
+            />
+          </div>
         ))}
       </div>
       <div className="category-card__body">

@@ -13,7 +13,7 @@
 
   @include hover {
     color: var(--color-white);
-    background: var(--color-turquoise-50);
+    background: var(--color-turquoise-40);
     border-radius: var(--border-radius-xl);
   }
 
@@ -22,7 +22,7 @@
   }
 
   &:active {
-    scale: 1.05;
+    scale: 1.02;
   }
 
   &:disabled {
@@ -33,7 +33,7 @@
   }
 
   &:has(.button__icon:only-child) {
-    @include square(fluid-to-laptop(56, 44));
+    @include square(var(--buttonSize, #{fluid-to-laptop(56, 44)}));
 
     padding: 0;
   }
@@ -51,6 +51,7 @@
   }
 
   &--black-06,
+  &--black-08,
   &--black-10 {
     border: var(--border-width-s) solid var(--color-black-15);
   }
@@ -59,7 +60,27 @@
     background-color: var(--color-black-06);
   }
 
+  &--black-08 {
+    background-color: var(--color-black-08);
+  }
+
   &--black-10 {
     background-color: var(--color-black-10);
+  }
+
+  &--black-06,
+  &--black-10,
+  &--transparent {
+    @include hover {
+      background-color: var(--color-turquoise-45);
+    }
+  }
+
+  &__icon svg {
+    transition: fill var(--transition-duration);
+  }
+
+  &[aria-pressed="true"] .button__icon svg {
+    fill: currentColor;
   }
 }

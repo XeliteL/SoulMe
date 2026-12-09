@@ -43,8 +43,9 @@ export const footerMenu: FooterMenuSection[] = [
     title: "Аниме",
     titleHref: "/anime",
     links: [
+      { label: "Весь каталог", href: "/anime/filter" },
       { label: "Наши жанры", href: "/anime#genres" },
-      { label: "Топ 10 в жанрах", href: "/anime#top" },
+      { label: "Лучшие в жанрах", href: "/anime#top" },
       { label: "Популярное", href: "/anime#trends" },
       { label: "Новые релизы", href: "/anime#new" },
       { label: "Обязательно посмотрите", href: "/anime#recommendation" },
@@ -53,13 +54,13 @@ export const footerMenu: FooterMenuSection[] = [
   {
     type: "links",
     title: "Закладки",
-    titleHref: "/markers",
+    titleHref: "/bookmarks",
     links: [
-      { label: "Все", href: "/markers#all" },
-      { label: "В планах", href: "/markers#plans" },
-      { label: "Смотрите", href: "/markers#watching" },
-      { label: "Просмотрено", href: "/markers#watched" },
-      { label: "Избранное", href: "/markers#favorites" },
+      { label: "Все", href: "/bookmarks#all" },
+      { label: "В планах", href: "/bookmarks#plans" },
+      { label: "Смотрите", href: "/bookmarks#watching" },
+      { label: "Просмотрено", href: "/bookmarks#watched" },
+      { label: "Избранное", href: "/bookmarks#favorites" },
     ],
   },
   {

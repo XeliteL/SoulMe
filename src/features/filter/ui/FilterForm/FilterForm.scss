@@ -1,0 +1,39 @@
+.filter-form {
+  position: relative;
+  overflow: clip;
+
+  &__main {
+    padding: fluid(15, 10);
+
+    &--inactive {
+      transform: translateX(-100%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform var(--transition-duration-longer) ease;
+    }
+  }
+
+  &__button-container {
+    --buttonSize: 36px;
+
+    display: flex;
+    gap: fluid(10, 5);
+    padding-block-start: fluid(10, 6);
+  }
+
+  &__button {
+    padding: fluid(5, 2);
+    font-size: 16px;
+    line-height: 1;
+
+    &:not(:last-child) {
+      flex: 1;
+    }
+  }
+
+  &__actions {
+    display: grid;
+    gap: fluid(10, 6);
+  }
+}

@@ -1,0 +1,53 @@
+.filter-page-layout {
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    grid-template-areas: "title view filter sort";
+    align-items: center;
+    gap: fluid(10, 5);
+    padding-block-end: fluid(10, 5);
+
+    @include tablet-above {
+      grid-template-columns: minmax(0, 1fr) repeat(2, auto);
+      grid-template-areas: "title view sort";
+    }
+
+    @include tablet {
+      grid-template-areas: "title view sort filter";
+    }
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr) repeat(2, auto);
+      grid-template-areas:
+        "title view sort"
+        "filter filter filter";
+    }
+
+    > .filter-page__filter-toggle {
+      grid-area: filter;
+    }
+
+    > .sort-menu {
+      grid-area: sort;
+      justify-self: end;
+    }
+  }
+
+  &__title {
+    grid-area: title;
+    overflow-wrap: anywhere;
+  }
+
+  &__view-switcher {
+    grid-area: view;
+    justify-self: end;
+  }
+}
+
+.modal-close-button {
+  --buttonSize: #{fluid(44, 36)};
+
+  .icon {
+    --iconSize: 24px;
+  }
+}

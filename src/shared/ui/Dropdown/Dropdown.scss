@@ -1,0 +1,44 @@
+.dropdown {
+  position: relative;
+  display: flex;
+
+  &__button.button {
+    color: var(--color-gray-60);
+    padding: fluid(14, 6);
+    border: var(--border);
+    border-radius: var(--border-radius-l);
+
+    @include hover {
+      background-color: var(--color-black-06);
+      border-color: var(--color-turquoise-50);
+      border-radius: var(--border-radius-xl);
+    }
+
+    &[aria-expanded="true"] {
+      color: var(--color-white);
+      border-radius: var(--border-radius-xl);
+    }
+  }
+
+  &__panel {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    right: 0;
+    width: max-content;
+    color: var(--color-white);
+    border: var(--border);
+    border-radius: var(--border-radius-xl);
+    background-color: var(--color-black-06);
+    padding-inline: fluid(5, 2);
+    transform-origin: 100% 0;
+    transition-property: opacity, visibility, scale;
+    transition-duration: var(--transition-duration);
+
+    &:not(.is-expanded) {
+      @include hide;
+
+      scale: 0;
+    }
+  }
+}

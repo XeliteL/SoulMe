@@ -1,0 +1,85 @@
+.anime-row-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: fluid(162, 130) 1fr;
+  gap: fluid(20, 8);
+
+  @include hover {
+    .anime-row-card__title {
+      color: var(--color-turquoise-50);
+    }
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 162 / 226;
+    object-fit: cover;
+
+    &-container {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--border-radius-m);
+    }
+  }
+
+  &__body {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    gap: fluid(4, 2);
+  }
+
+  &__title {
+    transition: color var(--transition-duration);
+  }
+
+  &__link {
+    @include line-clamp(2);
+
+    color: inherit;
+
+    @include mobile {
+      font-size: 16px;
+    }
+
+    @include mobile-s {
+      font-size: 14px;
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+
+      &::after {
+        @include focus-visible;
+      }
+    }
+  }
+
+  &__info,
+  &__description {
+    font-size: fluid(18, 14);
+  }
+
+  &__info {
+    @include line-clamp(1);
+
+    color: var(--color-gray-60);
+  }
+
+  &__description {
+    color: var(--color-white);
+  }
+
+  .expandable-text__button {
+    position: relative;
+    z-index: 1;
+  }
+}
