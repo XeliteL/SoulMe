@@ -3,7 +3,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react"
 
 import { type Filter, SortMenu } from "@/features/filter"
-
 import Button from "@/shared/ui/Button"
 
 import "./FilterPageLayout.scss"
@@ -42,7 +41,10 @@ const FilterPageLayout = ({
 
     const { opacity, translate } = getComputedStyle(dialog)
     const animation = dialog.animate(
-      [{ opacity, translate }, { opacity: 0, translate: "50%" }],
+      [
+        { opacity, translate },
+        { opacity: 0, translate: "50%" },
+      ],
       { duration: 250, easing: "ease-in", fill: "forwards" },
     )
     closeAnimationRef.current = animation

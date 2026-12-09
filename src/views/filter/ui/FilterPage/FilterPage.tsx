@@ -16,7 +16,6 @@ import {
   views,
 } from "@/features/filter"
 import Icon from "@/shared/ui/Icon"
-import Section from "@/shared/ui/Section"
 
 import FilterPageLayout from "./ui/FilterPageLayout"
 

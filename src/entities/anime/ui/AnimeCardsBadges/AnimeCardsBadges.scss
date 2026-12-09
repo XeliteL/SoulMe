@@ -4,19 +4,19 @@
   display: flex;
   align-items: flex-start;
 
-  &__rating.badge {
-    display: flex;
+  &__favorite {
+    margin-left: auto;
     padding: fluid(6, 4) fluid(8, 6);
-    font-size: fluid(22, 18);
 
     .icon {
       --iconSize: #{fluid(24, 20)};
     }
   }
 
-  &__favorite {
-    margin-left: auto;
+  &__rating.badge {
+    display: flex;
     padding: fluid(6, 4) fluid(8, 6);
+    font-size: fluid(22, 18);
 
     .icon {
       --iconSize: #{fluid(24, 20)};
