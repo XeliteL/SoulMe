@@ -1,8 +1,8 @@
 .anime-row-card {
   position: relative;
   display: grid;
-  grid-template-columns: fluid(162, 140) 1fr;
-  gap: fluid(20, 10);
+  grid-template-columns: fluid(162, 130) 1fr;
+  gap: fluid(20, 8);
 
   @include hover {
     .anime-row-card__title {
@@ -42,6 +42,10 @@
 
     @include mobile {
       font-size: 16px;
+    }
+
+    @include mobile-s {
+      font-size: 14px;
     }
 
     &::after {

@@ -6,10 +6,20 @@
 
   &__rating.badge {
     display: flex;
-    padding: fluid(5, 2);
+    padding: fluid(6, 4) fluid(8, 6);
+    font-size: fluid(22, 18);
+
+    .icon {
+      --iconSize: #{fluid(24, 20)};
+    }
   }
 
   &__favorite {
     margin-left: auto;
+    padding: fluid(6, 4) fluid(8, 6);
+
+    .icon {
+      --iconSize: #{fluid(24, 20)};
+    }
   }
 }
