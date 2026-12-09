@@ -13,9 +13,10 @@ import SortMenuList from "./components/SortMenuList"
 
 interface SortMenuProps {
   filter: Filter
+  mobileLabel?: string
 }
 
-const SortMenu = ({ filter }: SortMenuProps) => {
+const SortMenu = ({ filter, mobileLabel }: SortMenuProps) => {
   const sort = filter.sort ?? DEFAULT_SORT
   const order = filter.order ?? sortOptions[sort].order
 
@@ -36,6 +37,7 @@ const SortMenu = ({ filter }: SortMenuProps) => {
     <Dropdown
       className="sort-menu"
       label={sortOptions[sort].label}
+      mobileLabel={mobileLabel}
       iconName="list-sort"
       hasFillIcon
     >

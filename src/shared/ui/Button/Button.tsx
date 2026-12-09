@@ -15,6 +15,7 @@ interface ButtonProps {
   target?: HTMLAttributeAnchorTarget
   variant?: "" | "transparent" | "black-10" | "black-08" | "black-06"
   label?: string
+  mobileLabel?: string
   isLabelHidden?: boolean
   isPressed?: boolean
   iconName?: IconName
@@ -36,6 +37,7 @@ const Button = ({
   value,
   variant = "",
   label,
+  mobileLabel,
   isLabelHidden = false,
   isPressed,
   iconName,
@@ -63,7 +65,18 @@ const Button = ({
   const content = (
     <>
       {iconPosition === "before" && iconComponent}
-      {!isLabelHidden && <span className="button__label">{label}</span>}
+      {!isLabelHidden && (
+        <span className="button__label">
+          {mobileLabel ? (
+            <>
+              <span className="hidden-mobile">{label}</span>
+              <span className="visible-mobile">{mobileLabel}</span>
+            </>
+          ) : (
+            label
+          )}
+        </span>
+      )}
       {iconPosition === "after" && iconComponent}
     </>
   )

@@ -15,6 +15,7 @@ export const ICON_NAMES = [
   "duration",
   "eye",
   "eye-off",
+  "filter",
   "github",
   "google",
   "grid",

@@ -13,6 +13,7 @@ import "./Dropdown.scss"
 interface DropdownProps {
   className?: string
   label: string
+  mobileLabel?: string
   iconName?: IconName
   hasFillIcon?: boolean
   children?: ReactNode
@@ -21,6 +22,7 @@ interface DropdownProps {
 const Dropdown = ({
   className,
   label,
+  mobileLabel,
   iconName,
   hasFillIcon,
   children,
@@ -48,6 +50,7 @@ const Dropdown = ({
         variant="black-06"
         iconName={iconName}
         label={label}
+        mobileLabel={mobileLabel}
         isExpanded={isExpanded}
         ref={buttonRef}
         controls={panelId}
