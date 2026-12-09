@@ -58,7 +58,7 @@
     padding: var(--container-padding-x);
     background-color: var(--color-black-20);
     border: none;
-    transition-duration: var(--transition-duration);
+    transition-duration: var(--transition-duration-longer);
     transition-behavior: allow-discrete;
 
     @include tablet-above {
