@@ -10,7 +10,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it.each(["bottom"] as const)(
+it.each(["bottom", "top"] as const)(
   "positions the tooltip below a button near the top edge (preferred %s)",
   async (placement) => {
     vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
@@ -72,5 +72,55 @@ it("toggles the explanation with touch and keyboard activation", async () => {
   await user.keyboard("{Enter}")
   expect(button).toHaveAttribute("aria-expanded", "true")
   await user.keyboard(" ")
+  expect(button).toHaveAttribute("aria-expanded", "false")
+})
+
+it("closes on Escape and keeps focus on the trigger", async () => {
+  const user = userEvent.setup()
+  render(<Help label="Пояснение" variant="solo" text="Текст подсказки" />)
+  const button = screen.getByRole("button")
+
+  await user.tab()
+  await user.keyboard("{Enter}")
+  expect(button).toHaveAttribute("aria-expanded", "true")
+  await user.keyboard("{Escape}")
+  expect(button).toHaveAttribute("aria-expanded", "false")
+  expect(button).toHaveFocus()
+})
+
+it("ignores presses inside the tooltip and closes on an outside press", () => {
+  render(<Help label="Пояснение" variant="solo" text="Текст подсказки" />)
+  const button = screen.getByRole("button")
+
+  fireEvent.pointerUp(button, { pointerType: "touch" })
+  fireEvent.pointerDown(screen.getByRole("tooltip"))
+  expect(button).toHaveAttribute("aria-expanded", "true")
+  fireEvent.pointerDown(document.body)
+  expect(button).toHaveAttribute("aria-expanded", "false")
+})
+
+it("portals the tooltip into the nearest open dialog", async () => {
+  const user = userEvent.setup()
+  render(
+    <dialog open>
+      <Help label="Пояснение" variant="solo" text="Текст подсказки" />
+    </dialog>,
+  )
+
+  await user.hover(screen.getByRole("button"))
+  expect(screen.getByRole("tooltip").parentElement).toBe(
+    screen.getByRole("dialog"),
+  )
+})
+
+it("closes when a parent container scrolls", () => {
+  const { container } = render(
+    <Help label="Пояснение" variant="solo" text="Текст подсказки" />,
+  )
+  const button = screen.getByRole("button")
+
+  fireEvent.pointerUp(button, { pointerType: "touch" })
+  expect(button).toHaveAttribute("aria-expanded", "true")
+  fireEvent.scroll(container)
   expect(button).toHaveAttribute("aria-expanded", "false")
 })
