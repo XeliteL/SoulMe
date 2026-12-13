@@ -21,6 +21,10 @@
       grid-template-areas:
         "title view sort"
         "filter filter filter";
+
+      .icon {
+        --iconSize: 20px;
+      }
     }
 
     > .filter-page__filter-toggle {

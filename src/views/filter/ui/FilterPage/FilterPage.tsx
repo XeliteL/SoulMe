@@ -17,7 +17,7 @@ import {
 } from "@/features/filter"
 import Icon from "@/shared/ui/Icon"
 
-import FilterPageLayout from "./ui/FilterPageLayout"
+import FilterPageLayout from "./components/FilterPageLayout"
 
 import "./FilterPage.scss"
 
