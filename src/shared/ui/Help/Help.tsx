@@ -1,20 +1,42 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import classNames from "classnames"
 
+import { useBaseId } from "@/shared/lib/useBaseId"
 import Icon from "@/shared/ui/Icon"
+
+import { useHelpPosition } from "./lib/useHelpPosition"
 
 import "./Help.scss"
 
-interface HelpProps {
+interface BaseHelpProps {
   className?: string
   label: string
-  variant?: "" | "solo"
   placement?: "top" | "bottom"
-  text?: string
-  information?: { label: string; description: string }[]
+}
+
+type HelpProps = BaseHelpProps &
+  (
+    | {
+        variant: "solo"
+        text: string
+        information?: never
+      }
+    | {
+        variant?: ""
+        information: {
+          label: string
+          description: string
+        }[]
+        text?: never
+      }
+  )
+
+interface HelpAnchor {
+  rect: DOMRect
+  container: HTMLElement
 }
 
 const Help = ({
@@ -25,15 +47,28 @@ const Help = ({
   text,
   information = [],
 }: HelpProps) => {
+  const panelId = useBaseId()
   const [isOpen, setIsOpen] = useState(false)
-  const [anchor, setAnchor] = useState<DOMRect | null>(null)
+  const [anchor, setAnchor] = useState<HelpAnchor | null>(null)
   const buttonRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLSpanElement>(null)
+
+  useHelpPosition({
+    anchor: anchor?.rect ?? null,
+    panelRef,
+    placement,
+    isOpen,
+  })
 
   const openPanel = () => {
     const button = buttonRef.current
     if (!button) return
 
-    setAnchor(button.getBoundingClientRect())
+    setAnchor({
+      rect: button.getBoundingClientRect(),
+      container: button.closest("dialog[open]") ?? document.body,
+    })
+
     setIsOpen(true)
   }
 
@@ -41,6 +76,46 @@ const Help = ({
     if (isOpen) setIsOpen(false)
     else openPanel()
   }
+
+  useEffect(() => {
+    if (!isOpen) return
+
+    const closePanel = () => setIsOpen(false)
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target
+
+      if (!(target instanceof Node)) return
+
+      if (
+        buttonRef.current?.contains(target) ||
+        panelRef.current?.contains(target)
+      ) {
+        return
+      }
+
+      closePanel()
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return
+
+      event.preventDefault()
+      closePanel()
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown)
+    document.addEventListener("keydown", handleKeyDown)
+    window.addEventListener("scroll", closePanel, true)
+    window.addEventListener("resize", closePanel)
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown)
+      document.removeEventListener("keydown", handleKeyDown)
+      window.removeEventListener("scroll", closePanel, true)
+      window.removeEventListener("resize", closePanel)
+    }
+  }, [isOpen])
 
   return (
     <span
@@ -60,6 +135,7 @@ const Help = ({
         type="button"
         aria-label={label}
         aria-expanded={isOpen}
+        aria-describedby={isOpen ? panelId : undefined}
         onPointerUp={(event) => {
           if (event.pointerType === "touch" || event.pointerType === "pen") {
             togglePanel()
@@ -70,6 +146,7 @@ const Help = ({
             togglePanel()
           }
         }}
+        onBlur={() => setIsOpen(false)}
         ref={buttonRef}
       >
         <Icon className="help__icon" name="information" />
@@ -81,13 +158,10 @@ const Help = ({
               "help__panel--open": isOpen,
               "help__panel--solo": variant === "solo",
             })}
+            id={panelId}
+            role="tooltip"
             aria-hidden={!isOpen}
-            style={{
-              left: anchor.left + anchor.width / 2,
-              ...(placement === "bottom"
-                ? { top: anchor.bottom + 6 }
-                : { bottom: window.innerHeight - anchor.top }),
-            }}
+            ref={panelRef}
           >
             {variant === "solo"
               ? text
@@ -97,7 +171,7 @@ const Help = ({
                   </span>
                 ))}
           </span>,
-          document.body,
+          anchor.container,
         )}
     </span>
   )

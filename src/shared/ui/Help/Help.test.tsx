@@ -10,36 +10,46 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it("portals the explanation below the center of its button on first hover", async () => {
-  const user = userEvent.setup()
-  const { container } = render(
-    <Help
-      label="Пояснение"
-      placement="bottom"
-      variant="solo"
-      text="Текст подсказки"
-    />,
-  )
-  const button = screen.getByRole("button", { name: "Пояснение" })
-  vi.spyOn(button, "getBoundingClientRect").mockReturnValue(
-    new DOMRect(40, 20, 20, 18),
-  )
+it.each(["bottom"] as const)(
+  "positions the tooltip below a button near the top edge (preferred %s)",
+  async (placement) => {
+    vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
+      360,
+    )
+    vi.spyOn(
+      HTMLSpanElement.prototype,
+      "getBoundingClientRect",
+    ).mockReturnValue(new DOMRect(0, 0, 120, 40))
+    const user = userEvent.setup()
+    const { container } = render(
+      <Help
+        label="Пояснение"
+        placement={placement}
+        variant="solo"
+        text="Текст подсказки"
+      />,
+    )
+    const button = screen.getByRole("button", { name: "Пояснение" })
+    vi.spyOn(button, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(100, 20, 20, 18),
+    )
 
-  expect(button).toHaveAttribute("aria-expanded", "false")
-  expect(screen.queryByText("Текст подсказки")).not.toBeInTheDocument()
-  await user.hover(button)
+    expect(button).toHaveAttribute("aria-expanded", "false")
+    expect(screen.queryByText("Текст подсказки")).not.toBeInTheDocument()
+    await user.hover(button)
 
-  const panel = screen.getByText("Текст подсказки")
-  expect(container).toContainElement(button)
-  expect(panel.parentElement).toBe(document.body)
-  expect(panel).toHaveStyle({ left: "50px", top: "44px" })
-  expect(panel).toHaveAttribute("aria-hidden", "false")
-  expect(button).toHaveAttribute("aria-expanded", "true")
+    const panel = screen.getByText("Текст подсказки")
+    expect(container).toContainElement(button)
+    expect(panel.parentElement).toBe(document.body)
+    expect(panel).toHaveStyle({ left: "50px", top: "44px" })
+    expect(panel).toHaveAttribute("aria-hidden", "false")
+    expect(button).toHaveAttribute("aria-expanded", "true")
 
-  await user.unhover(button)
-  expect(panel).toHaveAttribute("aria-hidden", "true")
-  expect(button).toHaveAttribute("aria-expanded", "false")
-})
+    await user.unhover(button)
+    expect(panel).toHaveAttribute("aria-hidden", "true")
+    expect(button).toHaveAttribute("aria-expanded", "false")
+  },
+)
 
 it("toggles the explanation with touch and keyboard activation", async () => {
   const user = userEvent.setup()
