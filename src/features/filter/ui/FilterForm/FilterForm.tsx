@@ -51,6 +51,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
   )
   const [isGenreStrict, setIsGenreStrict] = useState(filter.match === "all")
   const [isTagStrict, setIsTagStrict] = useState(filter.tagMatch === "all")
+  const [resetKey, setResetKey] = useState(0)
   const [isPending, startTransition] = useTransition()
   const resetHref = buildFilterHref({
     view: filter.view,
@@ -93,6 +94,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
       onReset={() => {
         resetTags()
         resetGenres()
+        setResetKey((current) => current + 1)
       }}
     >
       {preservedKeys.map((name) => {
@@ -247,6 +249,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         </div>
       </div>
       <FilterSlide
+        key={`genres-${resetKey}`}
         isActive={screen === "genres"}
         label="Жанры"
         options={genreKeys.map((id) => ({
@@ -263,6 +266,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         onStrictChange={setIsGenreStrict}
       />
       <FilterSlide
+        key={`tags-${resetKey}`}
         isActive={screen === "tags"}
         label="Теги"
         options={tagKeys.map((id) => ({

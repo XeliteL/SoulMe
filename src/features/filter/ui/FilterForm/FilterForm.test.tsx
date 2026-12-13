@@ -6,11 +6,48 @@ import FilterForm from "./FilterForm"
 import { cleanup, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }))
+const push = vi.hoisted(() => vi.fn())
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }))
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  push.mockClear()
+})
 
 describe("FilterForm", () => {
+  it("clears only the current search on panel reset and both on form reset", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<FilterForm animeIds={[]} filter={{}} />)
+    const main = within(
+      container.querySelector<HTMLElement>(".filter-form__main")!,
+    )
+    const open = async (label: string) => {
+      await user.click(
+        main.getByRole("button", { name: new RegExp("^" + label) }),
+      )
+      return within(screen.getByRole("region", { name: label }))
+    }
+
+    const genres = await open("Жанры")
+    await user.type(genres.getByRole("searchbox"), "ком")
+    await user.click(genres.getByRole("button", { name: "Выбрать" }))
+    const tags = await open("Теги")
+    const search = tags.getByRole("searchbox")
+    await user.type(search, "тег")
+    await user.click(tags.getByRole("button", { name: "Сбросить" }))
+    expect(search).toHaveValue("")
+    expect(genres.getByRole("searchbox")).toHaveValue("ком")
+
+    await user.type(search, "тег")
+    await user.click(tags.getByRole("button", { name: "Выбрать" }))
+    await user.click(main.getByRole("button", { name: "Сбросить" }))
+    for (const label of ["Жанры", "Теги"]) {
+      const panel = within(screen.getByRole("region", { name: label }))
+      expect(panel.getByRole("searchbox")).toHaveValue("")
+    }
+    expect(push).not.toHaveBeenCalled()
+  })
+
   it("clears unapplied fields and genre selections without navigation", async () => {
     const user = userEvent.setup()
     const { container } = render(<FilterForm animeIds={[]} filter={{}} />)
