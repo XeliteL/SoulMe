@@ -28,9 +28,8 @@ import FilterSlide from "./components/FilterSlide"
 import PanelButton from "./components/PanelButton"
 import RandomAnimeButton from "./components/RandomAnimeButton"
 import RangeFieldset from "./components/RangeFieldset"
-import { createOptionStates } from "./lib/createOptionStates"
-import { getSelectionSummary } from "./lib/getSelectionSummary"
 import { renderOptionInputs } from "./lib/renderOptionInputs"
+import { useFilterOptions } from "./lib/useFilterOptions"
 
 import "./FilterForm.scss"
 
@@ -42,16 +41,22 @@ interface FilterFormProps {
 const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
   const maxYear = new Date().getFullYear() + 1
   const preservedKeys = ["view", "sort", "order", "search"] as const
+  const genres = useFilterOptions({
+    keys: genreKeys,
+    labels: genreLabels,
+    included: filter.genre,
+    excluded: filter.excludeGenre,
+    strict: filter.match === "all",
+  })
+  const tags = useFilterOptions({
+    keys: tagKeys,
+    labels: tagLabels,
+    included: filter.tag,
+    excluded: filter.excludeTag,
+    strict: filter.tagMatch === "all",
+  })
   const router = useRouter()
   const [screen, setScreen] = useState<"main" | "genres" | "tags">("main")
-  const [genreStates, setGenreStates] = useState(() =>
-    createOptionStates(filter.genre, filter.excludeGenre),
-  )
-  const [tagStates, setTagStates] = useState(() =>
-    createOptionStates(filter.tag, filter.excludeTag),
-  )
-  const [isGenreStrict, setIsGenreStrict] = useState(filter.match === "all")
-  const [isTagStrict, setIsTagStrict] = useState(filter.tagMatch === "all")
   const [resetKey, setResetKey] = useState(0)
   const [isPending, startTransition] = useTransition()
   const resetHref = buildFilterHref({
@@ -60,14 +65,6 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
     order: filter.order,
   })
   const hasAppliedFilters = buildFilterHref(filter) !== resetHref
-  const resetGenres = () => {
-    setGenreStates({})
-    setIsGenreStrict(false)
-  }
-  const resetTags = () => {
-    setTagStates({})
-    setIsTagStrict(false)
-  }
 
   return (
     <Form
@@ -87,8 +84,8 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         })
       }}
       onReset={() => {
-        resetTags()
-        resetGenres()
+        genres.reset()
+        tags.reset()
         setResetKey((current) => current + 1)
       }}
     >
@@ -99,17 +96,17 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
           <input key={name} type="hidden" name={name} value={value} />
         )
       })}
-      {renderOptionInputs(genreKeys, genreStates, {
+      {renderOptionInputs(genreKeys, genres.states, {
         includeName: "genre",
         excludeName: "excludeGenre",
         matchName: "match",
-        isStrict: isGenreStrict,
+        isStrict: genres.isStrict,
       })}
-      {renderOptionInputs(tagKeys, tagStates, {
+      {renderOptionInputs(tagKeys, tags.states, {
         includeName: "tag",
         excludeName: "excludeTag",
         matchName: "tagMatch",
-        isStrict: isTagStrict,
+        isStrict: tags.isStrict,
       })}
       <div
         className={classNames("filter-form__main", {
@@ -119,11 +116,11 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
       >
         <div className="filter-form__actions">
           <PanelButton
-            label={`Жанры · ${getSelectionSummary(Object.values(genreStates))}`}
+            label={`Жанры · ${genres.summary}`}
             onClick={() => setScreen("genres")}
           />
           <PanelButton
-            label={`Теги · ${getSelectionSummary(Object.values(tagStates))}`}
+            label={`Теги · ${tags.summary}`}
             onClick={() => setScreen("tags")}
           />
           <RangeFieldset
@@ -247,35 +244,23 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         key={`genres-${resetKey}`}
         isActive={screen === "genres"}
         label="Жанры"
-        options={genreKeys.map((id) => ({
-          id,
-          label: genreLabels[id],
-          state: genreStates[id] ?? "none",
-          setState: (state) =>
-            setGenreStates((current) => ({ ...current, [id]: state })),
-        }))}
+        options={genres.options}
         placeholder="жанрам"
-        isStrict={isGenreStrict}
+        isStrict={genres.isStrict}
         onBack={() => setScreen("main")}
-        onReset={resetGenres}
-        onStrictChange={setIsGenreStrict}
+        onReset={genres.reset}
+        onStrictChange={genres.setIsStrict}
       />
       <FilterSlide
         key={`tags-${resetKey}`}
         isActive={screen === "tags"}
         label="Теги"
-        options={tagKeys.map((id) => ({
-          id,
-          label: tagLabels[id],
-          state: tagStates[id] ?? "none",
-          setState: (state) =>
-            setTagStates((current) => ({ ...current, [id]: state })),
-        }))}
+        options={tags.options}
         placeholder="тегам"
-        isStrict={isTagStrict}
+        isStrict={tags.isStrict}
         onBack={() => setScreen("main")}
-        onReset={resetTags}
-        onStrictChange={setIsTagStrict}
+        onReset={tags.reset}
+        onStrictChange={tags.setIsStrict}
       />
     </Form>
   )
