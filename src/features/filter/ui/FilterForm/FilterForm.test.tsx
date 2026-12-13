@@ -11,6 +11,28 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }))
 afterEach(cleanup)
 
 describe("FilterForm", () => {
+  it("clears unapplied fields and genre selections without navigation", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<FilterForm animeIds={[]} filter={{}} />)
+    const main = within(
+      container.querySelector<HTMLElement>(".filter-form__main")!,
+    )
+    const year = main.getByRole("spinbutton", { name: "Год от" })
+    await user.type(year, "2020")
+    await user.click(main.getByRole("button", { name: /^Жанры/ }))
+    const genres = within(screen.getByRole("region", { name: "Жанры" }))
+    await user.click(
+      genres.getByRole("button", { name: /Комедия, не включено/ }),
+    )
+    await user.click(genres.getByRole("button", { name: "Выбрать" }))
+    await user.click(main.getByRole("button", { name: "Сбросить" }))
+
+    expect(year).toHaveValue(null)
+    expect(
+      main.getByRole("button", { name: "Жанры · Любые" }),
+    ).toBeInTheDocument()
+  })
+
   it("restores filters and preserves the draft while moving between panels", async () => {
     const user = userEvent.setup()
     render(

@@ -52,6 +52,20 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
   const [isGenreStrict, setIsGenreStrict] = useState(filter.match === "all")
   const [isTagStrict, setIsTagStrict] = useState(filter.tagMatch === "all")
   const [isPending, startTransition] = useTransition()
+  const resetHref = buildFilterHref({
+    view: filter.view,
+    sort: filter.sort,
+    order: filter.order,
+  })
+  const hasAppliedFilters = buildFilterHref(filter) !== resetHref
+  const resetGenres = () => {
+    setGenreStates({})
+    setIsGenreStrict(false)
+  }
+  const resetTags = () => {
+    setTagStates({})
+    setIsTagStrict(false)
+  }
 
   return (
     <Form
@@ -75,6 +89,10 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
             scroll: false,
           })
         })
+      }}
+      onReset={() => {
+        resetTags()
+        resetGenres()
       }}
     >
       {preservedKeys.map((name) => {
@@ -212,11 +230,8 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         <div className="filter-form__button-container">
           <Button
             className="filter-form__button"
-            href={buildFilterHref({
-              view: filter.view,
-              sort: filter.sort,
-              order: filter.order,
-            })}
+            href={hasAppliedFilters ? resetHref : undefined}
+            type={hasAppliedFilters ? undefined : "reset"}
             variant="black-06"
             label="Сбросить"
           />
@@ -244,7 +259,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         placeholder="жанрам"
         isStrict={isGenreStrict}
         onBack={() => setScreen("main")}
-        onReset={() => setGenreStates({})}
+        onReset={resetGenres}
         onStrictChange={setIsGenreStrict}
       />
       <FilterSlide
@@ -260,7 +275,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
         placeholder="тегам"
         isStrict={isTagStrict}
         onBack={() => setScreen("main")}
-        onReset={() => setTagStates({})}
+        onReset={resetTags}
         onStrictChange={setIsTagStrict}
       />
     </Form>
