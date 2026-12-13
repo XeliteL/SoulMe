@@ -2,7 +2,7 @@ import classNames from "classnames"
 
 import type { TriState } from "@/shared/ui/TristateCheckbox"
 
-import FilterOptionsPanel from "./components/FilterOptionsPanel"
+import FilterOptionsPanel from "../FilterOptionsPanel"
 
 import "./FilterSlide.scss"
 

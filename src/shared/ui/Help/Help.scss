@@ -15,7 +15,7 @@
     color: var(--color-gray-60);
     background: transparent;
 
-    @include hover {
+    &[aria-expanded="true"] {
       color: var(--color-turquoise-50);
     }
   }
@@ -31,7 +31,13 @@
   &__panel {
     position: fixed;
     z-index: 2;
-    transform: translateX(-50%);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 20px));
+    max-height: calc(100dvh - 20px);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    overscroll-behavior: contain;
     display: grid;
     gap: fluid(6, 4);
     padding: fluid(8, 6);

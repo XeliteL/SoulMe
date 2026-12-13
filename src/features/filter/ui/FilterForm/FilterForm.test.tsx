@@ -6,11 +6,97 @@ import FilterForm from "./FilterForm"
 import { cleanup, render, screen, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }))
+const push = vi.hoisted(() => vi.fn())
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }))
 
-afterEach(cleanup)
+afterEach(() => {
+  cleanup()
+  push.mockClear()
+})
 
 describe("FilterForm", () => {
+  it("preserves repeated genres and omits defaults and empty fields in the URL", async () => {
+    const user = userEvent.setup()
+    render(
+      <FilterForm
+        animeIds={[]}
+        filter={{
+          genre: ["comedy", "action"],
+          sort: "views",
+          order: "desc",
+          view: "grid",
+        }}
+      />,
+    )
+
+    await user.click(screen.getByRole("button", { name: "Применить" }))
+
+    expect(push).toHaveBeenCalledTimes(1)
+    const [href, options] = push.mock.calls[0]
+    const url = new URL(href, "https://example.org")
+    expect(url.pathname).toBe("/anime/filter")
+    expect([...url.searchParams].sort()).toEqual([
+      ["genre", "action"],
+      ["genre", "comedy"],
+    ])
+    expect(options).toEqual({ scroll: false })
+  })
+
+  it("clears only the current search on panel reset and both on form reset", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<FilterForm animeIds={[]} filter={{}} />)
+    const main = within(
+      container.querySelector<HTMLElement>(".filter-form__main")!,
+    )
+    const open = async (label: string) => {
+      await user.click(
+        main.getByRole("button", { name: new RegExp("^" + label) }),
+      )
+      return within(screen.getByRole("region", { name: label }))
+    }
+
+    const genres = await open("Жанры")
+    await user.type(genres.getByRole("searchbox"), "ком")
+    await user.click(genres.getByRole("button", { name: "Выбрать" }))
+    const tags = await open("Теги")
+    const search = tags.getByRole("searchbox")
+    await user.type(search, "тег")
+    await user.click(tags.getByRole("button", { name: "Сбросить" }))
+    expect(search).toHaveValue("")
+    expect(genres.getByRole("searchbox")).toHaveValue("ком")
+
+    await user.type(search, "тег")
+    await user.click(tags.getByRole("button", { name: "Выбрать" }))
+    await user.click(main.getByRole("button", { name: "Сбросить" }))
+    for (const label of ["Жанры", "Теги"]) {
+      const panel = within(screen.getByRole("region", { name: label }))
+      expect(panel.getByRole("searchbox")).toHaveValue("")
+    }
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it("clears unapplied fields and genre selections without navigation", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<FilterForm animeIds={[]} filter={{}} />)
+    const main = within(
+      container.querySelector<HTMLElement>(".filter-form__main")!,
+    )
+    const year = main.getByRole("spinbutton", { name: "Год от" })
+    await user.type(year, "2020")
+    await user.click(main.getByRole("button", { name: /^Жанры/ }))
+    const genres = within(screen.getByRole("region", { name: "Жанры" }))
+    await user.click(
+      genres.getByRole("button", { name: /Комедия, не включено/ }),
+    )
+    await user.click(genres.getByRole("button", { name: "Выбрать" }))
+    await user.click(main.getByRole("button", { name: "Сбросить" }))
+
+    expect(year).toHaveValue(null)
+    expect(
+      main.getByRole("button", { name: "Жанры · Любые" }),
+    ).toBeInTheDocument()
+  })
+
   it("restores filters and preserves the draft while moving between panels", async () => {
     const user = userEvent.setup()
     render(

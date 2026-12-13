@@ -99,7 +99,7 @@
 
         &:modal {
           opacity: 1;
-          translate: 0;
+          translate: none;
 
           @starting-style {
             opacity: 0;

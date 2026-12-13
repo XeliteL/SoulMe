@@ -2,12 +2,12 @@ import { useState } from "react"
 
 import { useBaseId } from "@/shared/lib/useBaseId"
 import Button from "@/shared/ui/Button"
+import Help from "@/shared/ui/Help"
 import Icon from "@/shared/ui/Icon"
 import TristateCheckbox, { type TriState } from "@/shared/ui/TristateCheckbox"
 
-import { normalizeQuery } from "../../../../../../lib/normalizeQuery"
-import Help from "../../../Help"
-import PanelButton from "../../../PanelButton"
+import { normalizeQuery } from "../../../../lib/normalizeQuery"
+import PanelButton from "../PanelButton"
 
 import "./FilterOptionsPanel.scss"
 
@@ -48,6 +48,11 @@ const FilterOptionsPanel = ({
     setQuery("")
   }
 
+  const handleReset = () => {
+    handleClear()
+    onReset()
+  }
+
   return (
     <section className="filter-options-panel" aria-labelledby={titleId}>
       <header className="filter-options-panel__header">
@@ -59,7 +64,7 @@ const FilterOptionsPanel = ({
           className="filter-options-panel__button"
           variant="transparent"
           label="Сбросить"
-          onClick={onReset}
+          onClick={handleReset}
         />
       </header>
       <div className="filter-options-panel__search">
