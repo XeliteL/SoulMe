@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 
-import FilterFieldset from "../FilterFieldset"
+import FilterFieldset from "../../../FilterFieldset"
 import RangeInput from "./components/RangeInput"
 
 import "./RangeFieldset.scss"
