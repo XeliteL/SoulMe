@@ -20,7 +20,8 @@ import Help from "@/shared/ui/Help"
 
 import { episodeRangeKeys, episodeRanges } from "../../config/episodeRanges"
 import { statusKeys, statusOptions } from "../../config/statusOptions"
-import { buildFilterHref } from "../../lib/buildFilterHref"
+import { buildFilterHref, FILTER_PATH } from "../../lib/buildFilterHref"
+import { parseFilterFormData } from "../../lib/parseFilterFormData"
 import type { Filter } from "../../model/filterSchema"
 import CheckboxFieldset from "./components/CheckboxFieldset"
 import FilterSlide from "./components/FilterSlide"
@@ -73,22 +74,16 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
       className={classNames("filter-form", {
         "filter-form--pending": isPending,
       })}
-      action="/anime/filter"
+      action={FILTER_PATH}
       onSubmit={(event) => {
         event.preventDefault()
 
-        const params = new URLSearchParams()
-        for (const [name, value] of new FormData(event.currentTarget)) {
-          if (typeof value === "string" && value !== "") {
-            params.append(name, value)
-          }
-        }
+        const formData = new FormData(event.currentTarget)
+        const nextFilter = parseFilterFormData(formData)
+        const href = buildFilterHref(nextFilter)
 
-        const query = params.toString()
         startTransition(() => {
-          router.push(query ? `/anime/filter?${query}` : "/anime/filter", {
-            scroll: false,
-          })
+          router.push(href, { scroll: false })
         })
       }}
       onReset={() => {

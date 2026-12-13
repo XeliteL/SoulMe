@@ -15,6 +15,33 @@ afterEach(() => {
 })
 
 describe("FilterForm", () => {
+  it("preserves repeated genres and omits defaults and empty fields in the URL", async () => {
+    const user = userEvent.setup()
+    render(
+      <FilterForm
+        animeIds={[]}
+        filter={{
+          genre: ["comedy", "action"],
+          sort: "views",
+          order: "desc",
+          view: "grid",
+        }}
+      />,
+    )
+
+    await user.click(screen.getByRole("button", { name: "Применить" }))
+
+    expect(push).toHaveBeenCalledTimes(1)
+    const [href, options] = push.mock.calls[0]
+    const url = new URL(href, "https://example.org")
+    expect(url.pathname).toBe("/anime/filter")
+    expect([...url.searchParams].sort()).toEqual([
+      ["genre", "action"],
+      ["genre", "comedy"],
+    ])
+    expect(options).toEqual({ scroll: false })
+  })
+
   it("clears only the current search on panel reset and both on form reset", async () => {
     const user = userEvent.setup()
     const { container } = render(<FilterForm animeIds={[]} filter={{}} />)
