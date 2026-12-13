@@ -2,11 +2,11 @@ import { useState } from "react"
 
 import { useBaseId } from "@/shared/lib/useBaseId"
 import Button from "@/shared/ui/Button"
+import Help from "@/shared/ui/Help"
 import Icon from "@/shared/ui/Icon"
 import TristateCheckbox, { type TriState } from "@/shared/ui/TristateCheckbox"
 
 import { normalizeQuery } from "../../../../lib/normalizeQuery"
-import Help from "../Help"
 import PanelButton from "../PanelButton"
 
 import "./FilterOptionsPanel.scss"

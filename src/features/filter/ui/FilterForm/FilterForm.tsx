@@ -16,6 +16,7 @@ import {
   typeLabels,
 } from "@/entities/anime"
 import Button from "@/shared/ui/Button"
+import Help from "@/shared/ui/Help"
 
 import { episodeRangeKeys, episodeRanges } from "../../config/episodeRanges"
 import { statusKeys, statusOptions } from "../../config/statusOptions"
@@ -23,7 +24,6 @@ import { buildFilterHref } from "../../lib/buildFilterHref"
 import type { Filter } from "../../model/filterSchema"
 import CheckboxFieldset from "./components/CheckboxFieldset"
 import FilterSlide from "./components/FilterSlide"
-import Help from "./components/Help"
 import PanelButton from "./components/PanelButton"
 import RandomAnimeButton from "./components/RandomAnimeButton"
 import RangeFieldset from "./components/RangeFieldset"
