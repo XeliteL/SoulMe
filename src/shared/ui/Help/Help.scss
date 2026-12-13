@@ -37,6 +37,7 @@
     max-height: calc(100dvh - 20px);
     overflow-y: auto;
     overflow-wrap: anywhere;
+    overscroll-behavior: contain;
     display: grid;
     gap: fluid(6, 4);
     padding: fluid(8, 6);

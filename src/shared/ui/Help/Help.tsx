@@ -104,15 +104,25 @@ const Help = ({
       closePanel()
     }
 
+    const handleScroll = (event: Event) => {
+      const target = event.target
+
+      if (target instanceof Node && panelRef.current?.contains(target)) {
+        return
+      }
+
+      closePanel()
+    }
+
     document.addEventListener("pointerdown", handlePointerDown)
     document.addEventListener("keydown", handleKeyDown)
-    window.addEventListener("scroll", closePanel, true)
+    window.addEventListener("scroll", handleScroll, true)
     window.addEventListener("resize", closePanel)
 
     return () => {
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
-      window.removeEventListener("scroll", closePanel, true)
+      window.removeEventListener("scroll", handleScroll, true)
       window.removeEventListener("resize", closePanel)
     }
   }, [isOpen])

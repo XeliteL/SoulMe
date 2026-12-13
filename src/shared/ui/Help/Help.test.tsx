@@ -10,9 +10,17 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-it.each(["bottom", "top"] as const)(
-  "positions the tooltip below a button near the top edge (preferred %s)",
-  async (placement) => {
+it.each([
+  { placement: "bottom", buttonTop: 20, expectedTop: 44 },
+  { placement: "top", buttonTop: 20, expectedTop: 44 },
+  {
+    placement: "bottom",
+    buttonTop: window.innerHeight - 30,
+    expectedTop: window.innerHeight - 76,
+  },
+] as const)(
+  "positions the tooltip for button at $buttonTop with preferred placement $placement",
+  async ({ placement, buttonTop, expectedTop }) => {
     vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
       360,
     )
@@ -31,7 +39,7 @@ it.each(["bottom", "top"] as const)(
     )
     const button = screen.getByRole("button", { name: "Пояснение" })
     vi.spyOn(button, "getBoundingClientRect").mockReturnValue(
-      new DOMRect(100, 20, 20, 18),
+      new DOMRect(100, buttonTop, 20, 18),
     )
 
     expect(button).toHaveAttribute("aria-expanded", "false")
@@ -41,7 +49,7 @@ it.each(["bottom", "top"] as const)(
     const panel = screen.getByText("Текст подсказки")
     expect(container).toContainElement(button)
     expect(panel.parentElement).toBe(document.body)
-    expect(panel).toHaveStyle({ left: "50px", top: "44px" })
+    expect(panel).toHaveStyle({ left: "50px", top: `${expectedTop}px` })
     expect(panel).toHaveAttribute("aria-hidden", "false")
     expect(button).toHaveAttribute("aria-expanded", "true")
 
@@ -123,4 +131,12 @@ it("closes when a parent container scrolls", () => {
   expect(button).toHaveAttribute("aria-expanded", "true")
   fireEvent.scroll(container)
   expect(button).toHaveAttribute("aria-expanded", "false")
+})
+
+it("stays open when the tooltip itself scrolls", () => {
+  render(<Help label="Пояснение" variant="solo" text="Текст подсказки" />)
+  const button = screen.getByRole("button")
+  fireEvent.pointerUp(button, { pointerType: "touch" })
+  fireEvent.scroll(screen.getByRole("tooltip"))
+  expect(button).toHaveAttribute("aria-expanded", "true")
 })
