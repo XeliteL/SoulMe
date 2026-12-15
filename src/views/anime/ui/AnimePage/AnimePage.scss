@@ -1,0 +1,21 @@
+.anime-page {
+  display: grid;
+  gap: fluid(80, 32);
+  padding-block: var(--section-padding-y);
+
+  &__body,
+  &__content {
+    display: grid;
+    gap: fluid(24, 16);
+    min-width: 0;
+  }
+
+  &__body {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    align-items: start;
+
+    @include mobile {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.anime-info {
+  &__list {
+    display: grid;
+    gap: fluid(6, 4);
+
+    dd {
+      margin: 0;
+      color: var(--color-white);
+    }
+
+    dd + dt {
+      margin-top: 6px;
+    }
+  }
+}

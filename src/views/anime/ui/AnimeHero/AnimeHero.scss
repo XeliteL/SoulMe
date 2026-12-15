@@ -1,0 +1,41 @@
+.anime-hero {
+  position: relative;
+  display: grid;
+  min-height: fluid(800, 420);
+
+  &__image {
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: var(--border-radius-l);
+  }
+
+  &__body {
+    position: relative;
+    display: grid;
+    align-content: end;
+    justify-items: center;
+    gap: 12px;
+    padding: fluid(40, 12);
+    text-align: center;
+    background: linear-gradient(transparent 25%, var(--color-black-08));
+    border-radius: var(--border-radius-l);
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: fluid(12, 6);
+
+    @include mobile {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+
+      & > button:first-child {
+        width: 100%;
+      }
+    }
+  }
+}
