@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { getAnimeById } from "@/entities/anime"
-
+import { getAnimeById } from "../api/getAnimeById"
 import { bannerCards } from "./bannerCards"
 
 describe("bannerCards", () => {

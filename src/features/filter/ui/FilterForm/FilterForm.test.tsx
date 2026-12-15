@@ -34,7 +34,7 @@ describe("FilterForm", () => {
     expect(push).toHaveBeenCalledTimes(1)
     const [href, options] = push.mock.calls[0]
     const url = new URL(href, "https://example.org")
-    expect(url.pathname).toBe("/anime/filter")
+    expect(url.pathname).toBe("/catalog/filter")
     expect([...url.searchParams].sort()).toEqual([
       ["genre", "action"],
       ["genre", "comedy"],
@@ -183,7 +183,7 @@ describe("FilterForm", () => {
 
     expect(screen.getByRole("link", { name: "Сбросить" })).toHaveAttribute(
       "href",
-      "/anime/filter?sort=title&order=desc&view=list",
+      "/catalog/filter?sort=title&order=desc&view=list",
     )
 
     await user.click(main.getByRole("button", { name: /^Жанры/ }))

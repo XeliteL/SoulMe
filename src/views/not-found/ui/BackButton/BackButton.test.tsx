@@ -34,7 +34,7 @@ describe("BackButton", () => {
 
   it("возвращает назад, если пришли со своего сайта", () => {
     setHistoryLength(2)
-    setReferrer(`${window.location.origin}/anime`)
+    setReferrer(`${window.location.origin}/catalog`)
 
     clickBack()
 
@@ -54,7 +54,7 @@ describe("BackButton", () => {
 
   it("ведёт на главную, если истории нет", () => {
     setHistoryLength(1)
-    setReferrer(`${window.location.origin}/anime`)
+    setReferrer(`${window.location.origin}/catalog`)
 
     clickBack()
 

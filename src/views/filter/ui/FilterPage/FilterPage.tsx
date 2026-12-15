@@ -21,7 +21,7 @@ import FilterPageLayout from "./components/FilterPageLayout"
 
 import "./FilterPage.scss"
 
-const FilterPage = async ({ searchParams }: PageProps<"/anime/filter">) => {
+const FilterPage = async ({ searchParams }: PageProps<"/catalog/filter">) => {
   const filter = parseFilter(await searchParams)
   const items = applySort(applyFilter(animeItems, filter), filter)
   const title = getCollectionTitle(filter.collection) ?? "Каталог"

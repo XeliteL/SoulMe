@@ -31,11 +31,11 @@ describe("SortMenu", () => {
 
     expect(getLink("По рейтингу")).toHaveAttribute(
       "href",
-      "/anime/filter?genre=action&sort=rating",
+      "/catalog/filter?genre=action&sort=rating",
     )
     expect(getLink("По популярности")).toHaveAttribute(
       "href",
-      "/anime/filter?genre=action",
+      "/catalog/filter?genre=action",
     )
   })
 
@@ -45,11 +45,11 @@ describe("SortMenu", () => {
     expect(getLink("По возрастанию")).toHaveAttribute("aria-current", "true")
     expect(getLink("По возрастанию")).toHaveAttribute(
       "href",
-      "/anime/filter?sort=title",
+      "/catalog/filter?sort=title",
     )
     expect(getLink("По убыванию")).toHaveAttribute(
       "href",
-      "/anime/filter?sort=title&order=desc",
+      "/catalog/filter?sort=title&order=desc",
     )
   })
 })

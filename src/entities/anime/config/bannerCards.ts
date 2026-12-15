@@ -1,4 +1,4 @@
-import type { AnimeBanner } from "@/entities/anime"
+import type { AnimeBanner } from "../model/types"
 
 export const bannerCards: AnimeBanner[] = [
   {

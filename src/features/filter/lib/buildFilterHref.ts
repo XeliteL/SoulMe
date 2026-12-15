@@ -2,7 +2,7 @@ import { DEFAULT_SORT, sortOptions } from "../config/sortOptions"
 import { DEFAULT_VIEW } from "../config/viewOptions"
 import type { Filter } from "../model/filterSchema"
 
-export const FILTER_PATH = "/anime/filter"
+export const FILTER_PATH = "/catalog/filter"
 
 export const buildFilterHref = (filter: Filter) => {
   const params = new URLSearchParams()

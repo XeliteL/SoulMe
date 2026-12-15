@@ -19,7 +19,7 @@ const parseHref = (href: string) => {
 
 describe("buildFilterHref", () => {
   it("без фильтра ведёт на голый путь", () => {
-    expect(buildFilterHref({})).toBe("/anime/filter")
+    expect(buildFilterHref({})).toBe("/catalog/filter")
   })
 
   it("собирает ссылку, которую parseFilter разбирает обратно", () => {
@@ -41,21 +41,21 @@ describe("buildFilterHref", () => {
 
   it("пишет order только если он отличается от направления поля", () => {
     expect(buildFilterHref({ sort: "title", order: "asc" })).toBe(
-      "/anime/filter?sort=title",
+      "/catalog/filter?sort=title",
     )
     expect(buildFilterHref({ sort: "title", order: "desc" })).toBe(
-      "/anime/filter?sort=title&order=desc",
+      "/catalog/filter?sort=title&order=desc",
     )
     expect(buildFilterHref({ sort: "views", order: "desc" })).toBe(
-      "/anime/filter",
+      "/catalog/filter",
     )
-    expect(buildFilterHref({ order: "asc" })).toBe("/anime/filter?order=asc")
+    expect(buildFilterHref({ order: "asc" })).toBe("/catalog/filter?order=asc")
   })
 
   it("пишет view только если он отличается от вида по умолчанию", () => {
-    expect(buildFilterHref({ view: "grid" })).toBe("/anime/filter")
+    expect(buildFilterHref({ view: "grid" })).toBe("/catalog/filter")
     expect(buildFilterHref({ sort: "title", view: "list" })).toBe(
-      "/anime/filter?sort=title&view=list",
+      "/catalog/filter?sort=title&view=list",
     )
   })
 })

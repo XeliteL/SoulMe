@@ -45,10 +45,10 @@ describe("Preloader", () => {
   it("shows on navigation to another path and hides when it changes", () => {
     const { container, rerender } = render(<Preloader />)
 
-    startNavigation("/anime")
+    startNavigation("/catalog")
     expect(getPreloader(container)).not.toHaveClass("preloader--hidden")
 
-    vi.mocked(usePathname).mockReturnValue("/anime")
+    vi.mocked(usePathname).mockReturnValue("/catalog")
     rerender(<Preloader />)
     expect(getPreloader(container)).toHaveClass("preloader--hidden")
   })
@@ -63,7 +63,7 @@ describe("Preloader", () => {
   it("hides after the maximum duration", () => {
     const { container } = render(<Preloader />)
 
-    startNavigation("/anime")
+    startNavigation("/catalog")
     act(() => vi.advanceTimersByTime(10_000))
     expect(getPreloader(container)).toHaveClass("preloader--hidden")
   })

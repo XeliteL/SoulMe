@@ -28,7 +28,7 @@ const Hero = () => {
             </p>
             <Button
               className="hero__button"
-              href="/anime"
+              href="/catalog"
               hasFillIcon
               iconName="play"
               label="Начать просмотр"

@@ -131,8 +131,8 @@ describe("FilterPage", () => {
 
     const gridUrl = new URL((grid as HTMLAnchorElement).href)
     const listUrl = new URL((list as HTMLAnchorElement).href)
-    expect(gridUrl.pathname).toBe("/anime/filter")
-    expect(listUrl.pathname).toBe("/anime/filter")
+    expect(gridUrl.pathname).toBe("/catalog/filter")
+    expect(listUrl.pathname).toBe("/catalog/filter")
     expect(gridUrl.searchParams.getAll("genre")).toEqual(["comedy", "drama"])
     expect(Object.fromEntries(gridUrl.searchParams)).toEqual({
       collection: "trends",

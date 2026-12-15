@@ -40,15 +40,15 @@ export const footerMenu: FooterMenuSection[] = [
   },
   {
     type: "links",
-    title: "Аниме",
-    titleHref: "/anime",
+    title: "Каталог",
+    titleHref: "/catalog",
     links: [
-      { label: "Весь каталог", href: "/anime/filter" },
-      { label: "Наши жанры", href: "/anime#genres" },
-      { label: "Лучшие в жанрах", href: "/anime#top" },
-      { label: "Популярное", href: "/anime#trends" },
-      { label: "Новые релизы", href: "/anime#new" },
-      { label: "Обязательно посмотрите", href: "/anime#recommendation" },
+      { label: "Весь каталог", href: "/catalog/filter" },
+      { label: "Наши жанры", href: "/catalog#genres" },
+      { label: "Лучшие в жанрах", href: "/catalog#top" },
+      { label: "Популярное", href: "/catalog#trends" },
+      { label: "Новые релизы", href: "/catalog#new" },
+      { label: "Обязательно посмотрите", href: "/catalog#recommendation" },
     ],
   },
   {

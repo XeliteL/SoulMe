@@ -1,14 +1,14 @@
 import Banner from "@/widgets/Banner"
 
-import AnimeBanner from "../AnimeBanner"
+import CatalogBanner from "../CatalogBanner"
 import Collections from "../Collections"
 
-const AnimePage = () => (
+const CatalogPage = () => (
   <>
-    <AnimeBanner />
+    <CatalogBanner />
     <Collections />
     <Banner />
   </>
 )
 
-export default AnimePage
+export default CatalogPage

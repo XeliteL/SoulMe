@@ -1,6 +1,7 @@
 export { animeItems } from "./api/animeItems"
 export { getAnimeById } from "./api/getAnimeById"
 export { ageRatingKeys, ageRatings } from "./config/ageRatings"
+export { bannerCards } from "./config/bannerCards"
 export { genreKeys, genreLabels } from "./config/genreLabels"
 export { statusLabels } from "./config/statusLabels"
 export { tagKeys, tagLabels } from "./config/tagLabels"

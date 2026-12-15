@@ -19,7 +19,7 @@ const Banner = () => {
         <Button
           className="banner__button"
           label="Выбрать аниме"
-          href="/anime/filter"
+          href="/catalog/filter"
         />
       </div>
     </section>

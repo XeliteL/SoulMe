@@ -12,7 +12,7 @@ describe("Footer", () => {
   it("renders every section type without throwing", () => {
     render(<Footer />)
 
-    expect(screen.getByRole("link", { name: "Аниме" })).toBeInTheDocument()
+    expect(screen.getByRole("link", { name: "Каталог" })).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Поддержка" })).toBeInTheDocument()
     expect(screen.getByText("Наши соцсети")).toBeInTheDocument()
   })
@@ -58,9 +58,9 @@ describe("Footer", () => {
   it("links section titles that have a titleHref", () => {
     render(<Footer />)
 
-    const anime = screen.getByRole("link", { name: "Аниме" })
+    const catalog = screen.getByRole("link", { name: "Каталог" })
 
-    expect(anime).toHaveAttribute("href", "/anime")
+    expect(catalog).toHaveAttribute("href", "/catalog")
   })
 
   it("links the support section title to the support page", () => {

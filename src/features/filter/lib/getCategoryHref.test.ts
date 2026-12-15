@@ -17,12 +17,12 @@ describe("getCategoryHref", () => {
   it("ведёт в фильтр с коллекцией и жанром", () => {
     expect(
       getCategoryHref(createCategory("comedy", { genre: ["comedy"] })),
-    ).toBe("/anime/filter?collection=comedy&genre=comedy")
+    ).toBe("/catalog/filter?collection=comedy&genre=comedy")
   })
 
   it("переносит тип", () => {
     expect(getCategoryHref(createCategory("films", { type: ["film"] }))).toBe(
-      "/anime/filter?collection=films&type=film",
+      "/catalog/filter?collection=films&type=film",
     )
   })
 
@@ -31,7 +31,7 @@ describe("getCategoryHref", () => {
       getCategoryHref(createCategory("comedy", { genre: ["comedy"] }), {
         sort: "rating",
       }),
-    ).toBe("/anime/filter?collection=comedy&genre=comedy&sort=rating")
+    ).toBe("/catalog/filter?collection=comedy&genre=comedy&sort=rating")
   })
 
   it.each(categoryItems.map((category) => [category.id, category.filter]))(

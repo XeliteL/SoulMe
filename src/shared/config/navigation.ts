@@ -5,7 +5,7 @@ interface NavigationItem {
 
 export const navigation: NavigationItem[] = [
   { label: "Главная", href: "/" },
-  { label: "Аниме", href: "/anime" },
+  { label: "Каталог", href: "/catalog" },
   { label: "Закладки", href: "/bookmarks" },
   { label: "Новости", href: "/news" },
 ]

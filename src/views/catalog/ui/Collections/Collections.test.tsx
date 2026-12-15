@@ -19,7 +19,7 @@ describe("Collections", () => {
       within(getSection("Наши жанры")).getByRole("link", {
         name: "Весь каталог",
       }),
-    ).toHaveAttribute("href", "/anime/filter")
+    ).toHaveAttribute("href", "/catalog/filter")
   })
 
   it("не показывает ссылку на каталог в остальных коллекциях", () => {

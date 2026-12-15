@@ -1,11 +1,9 @@
-import { AnimeBannerCard, getAnimeById } from "@/entities/anime"
+import { AnimeBannerCard, bannerCards, getAnimeById } from "@/entities/anime"
 import { BookmarkToggle } from "@/features/bookmarks"
 import Section from "@/shared/ui/Section"
 import Slider from "@/shared/ui/Slider"
 
-import { bannerCards } from "./config/bannerCards"
-
-import "./AnimeBanner.scss"
+import "./CatalogBanner.scss"
 
 const slides = bannerCards.flatMap(({ animeId, ...card }) => {
   const anime = getAnimeById(animeId)
@@ -13,11 +11,11 @@ const slides = bannerCards.flatMap(({ animeId, ...card }) => {
   return anime ? [{ ...card, anime }] : []
 })
 
-const AnimeBanner = () => {
-  const titleId = "anime-banner-title"
+const CatalogBanner = () => {
+  const titleId = "catalog-banner-title"
 
   return (
-    <Section className="anime-banner" ariaLabelledby={titleId}>
+    <Section className="catalog-banner" ariaLabelledby={titleId}>
       <h1 className="visually-hidden" id={titleId}>
         Аниме
       </h1>
@@ -42,4 +40,4 @@ const AnimeBanner = () => {
   )
 }
 
-export default AnimeBanner
+export default CatalogBanner

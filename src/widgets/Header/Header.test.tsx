@@ -21,12 +21,12 @@ afterEach(() => {
 
 describe("Header", () => {
   it("marks the nav link matching the current pathname as active", () => {
-    vi.mocked(usePathname).mockReturnValue("/anime")
+    vi.mocked(usePathname).mockReturnValue("/catalog")
     render(<Header />)
     const nav = screen.getByRole("navigation", { hidden: true })
 
     expect(
-      within(nav).getByRole("link", { name: "Аниме", hidden: true }),
+      within(nav).getByRole("link", { name: "Каталог", hidden: true }),
     ).toHaveClass("is-active")
     expect(
       within(nav).getByRole("link", { name: "Главная", hidden: true }),

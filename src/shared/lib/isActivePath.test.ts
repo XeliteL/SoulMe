@@ -5,11 +5,11 @@ import { isActivePath } from "./isActivePath"
 describe("isActivePath", () => {
   it.each([
     ["/", "/", true],
-    ["/anime", "/", false],
-    ["/anime", "/anime", true],
-    ["/anime/k-on", "/anime", true],
-    ["/anime-news", "/anime", false],
-    ["/news", "/anime", false],
+    ["/catalog", "/", false],
+    ["/catalog", "/catalog", true],
+    ["/catalog/k-on", "/catalog", true],
+    ["/catalog-news", "/catalog", false],
+    ["/news", "/catalog", false],
   ])("pathname %s, href %s → %s", (pathname, href, expected) => {
     expect(isActivePath(pathname, href)).toBe(expected)
   })
