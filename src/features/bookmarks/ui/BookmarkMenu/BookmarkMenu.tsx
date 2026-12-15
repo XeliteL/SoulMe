@@ -1,6 +1,6 @@
 "use client"
 
-import { useId } from "react"
+import { useId, useLayoutEffect } from "react"
 import classNames from "classnames"
 
 import Button from "@/shared/ui/Button"
@@ -37,6 +37,37 @@ const BookmarkMenu = ({ className, variant }: BookmarkMenuProps) => {
     setBookmark,
     handleMainClick,
   } = useBookmarkMenu()
+
+  useLayoutEffect(() => {
+    const panel = dropdownRef.current
+    const button = buttonRef.current
+
+    if (!isCompact || !panel || !button) return
+
+    if (!isExpanded) {
+      panel.hidePopover()
+      return
+    }
+
+    panel.showPopover()
+
+    const updatePosition = () => {
+      const { bottom, left, width } = button.getBoundingClientRect()
+
+      panel.style.top = `${bottom + 8}px`
+      panel.style.left = `${left + width / 2}px`
+    }
+
+    updatePosition()
+
+    window.addEventListener("scroll", updatePosition, true)
+    window.addEventListener("resize", updatePosition)
+
+    return () => {
+      window.removeEventListener("scroll", updatePosition, true)
+      window.removeEventListener("resize", updatePosition)
+    }
+  }, [isCompact, isExpanded, dropdownRef, buttonRef])
 
   const currentView = bookmark && getBookmarkView(bookmark)
   const main = currentView
@@ -92,6 +123,7 @@ const BookmarkMenu = ({ className, variant }: BookmarkMenuProps) => {
         })}
         id={panelId}
         ref={dropdownRef}
+        popover={isCompact ? "manual" : undefined}
         onClick={handlePanelClick}
       >
         <ul className="bookmark-menu__list">
