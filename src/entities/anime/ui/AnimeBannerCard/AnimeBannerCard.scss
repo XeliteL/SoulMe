@@ -2,12 +2,12 @@
   position: relative;
   text-align: center;
   border-radius: var(--border-radius-l);
-  overflow: hidden;
 
   &__image {
     width: 100%;
     min-height: fluid(835, 468);
     object-fit: cover;
+    border-radius: inherit;
   }
 
   &__inner {
@@ -24,6 +24,7 @@
       var(--color-black-08) 0%,
       rgb(0 0 0 / 0) 100%
     );
+    border-radius: inherit;
 
     @include mobile {
       padding-block: 16px;
