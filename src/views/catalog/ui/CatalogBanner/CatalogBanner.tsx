@@ -1,5 +1,5 @@
 import { AnimeBannerCard, bannerCards, getAnimeById } from "@/entities/anime"
-import { BookmarkToggle } from "@/features/bookmarks"
+import { BookmarkMenu, BookmarkToggle } from "@/features/bookmarks"
 import Section from "@/shared/ui/Section"
 import Slider from "@/shared/ui/Slider"
 
@@ -30,7 +30,12 @@ const CatalogBanner = () => {
             anime={anime}
             description={description}
             imgSrc={imgSrc}
-            actions={<BookmarkToggle animeId={anime.id} view="bookmarks" />}
+            actions={
+              <>
+                <BookmarkToggle animeId={anime.id} view="bookmarks" />{" "}
+                <BookmarkMenu animeId={anime.id} variant="compact" />
+              </>
+            }
             loading={index === 0 ? "eager" : undefined}
             key={anime.id}
           />

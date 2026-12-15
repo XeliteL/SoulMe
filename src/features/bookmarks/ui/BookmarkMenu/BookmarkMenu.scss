@@ -15,6 +15,23 @@
     }
   }
 
+  &.is-compact {
+    > .button[aria-expanded="true"] {
+      border-radius: var(--border-radius-xl);
+      background-color: var(--color-turquoise-50);
+    }
+
+    .bookmark-menu__panel {
+      top: calc(100% + 8px);
+      left: 50%;
+      right: auto;
+      translate: -50% 0;
+      width: max-content;
+      border: var(--border);
+      border-radius: var(--border-radius-l);
+    }
+  }
+
   &__buttons {
     display: flex;
     overflow: hidden;

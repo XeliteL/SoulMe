@@ -3,6 +3,7 @@
 import { useId } from "react"
 import classNames from "classnames"
 
+import Button from "@/shared/ui/Button"
 import Icon from "@/shared/ui/Icon"
 
 import {
@@ -18,10 +19,12 @@ import "./BookmarkMenu.scss"
 interface BookmarkMenuProps {
   className?: string
   animeId: string
+  variant?: "" | "compact"
 }
 
-const BookmarkMenu = ({ className }: BookmarkMenuProps) => {
+const BookmarkMenu = ({ className, variant }: BookmarkMenuProps) => {
   const panelId = useId()
+  const isCompact = variant === "compact"
   const {
     rootRef,
     buttonRef,
@@ -42,31 +45,47 @@ const BookmarkMenu = ({ className }: BookmarkMenuProps) => {
 
   return (
     <div
-      className={classNames(className, "bookmark-menu")}
+      className={classNames(className, "bookmark-menu", {
+        "is-compact": isCompact,
+      })}
       ref={rootRef}
       onKeyDown={handleKeyDown}
     >
-      <div className="bookmark-menu__buttons">
-        <button
-          className="bookmark-menu__main"
+      {isCompact ? (
+        <Button
           type="button"
-          onClick={handleMainClick}
-        >
-          <Icon name={main.iconName} />
-          {main.label}
-        </button>
-        <button
-          className="bookmark-menu__toggle"
-          type="button"
-          aria-label="Выбрать папку"
-          aria-expanded={isExpanded}
-          aria-controls={panelId}
+          variant="black-06"
+          iconName={main.iconName}
+          label={currentView ? main.label : "Выбрать маркер"}
+          isLabelHidden
+          isExpanded={isExpanded}
+          controls={panelId}
           ref={buttonRef}
           onClick={toggle}
-        >
-          <Icon name="chevron-down" hasFill />
-        </button>
-      </div>
+        />
+      ) : (
+        <div className="bookmark-menu__buttons">
+          <button
+            className="bookmark-menu__main"
+            type="button"
+            onClick={handleMainClick}
+          >
+            <Icon name={main.iconName} />
+            {main.label}
+          </button>
+          <button
+            className="bookmark-menu__toggle"
+            type="button"
+            aria-label="Выбрать папку"
+            aria-expanded={isExpanded}
+            aria-controls={panelId}
+            ref={buttonRef}
+            onClick={toggle}
+          >
+            <Icon name="chevron-down" hasFill />
+          </button>
+        </div>
+      )}
       <div
         className={classNames("bookmark-menu__panel", {
           "is-expanded": isExpanded,
