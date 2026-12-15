@@ -12,8 +12,10 @@ const HeaderMenu = () => {
 
   return (
     <ul className="header__menu-list">
-      {menuItems.map(({ label, href }) => {
-        const isActive = isActivePath(pathname, href)
+      {menuItems.map(({ label, href, activePaths = [] }) => {
+        const isActive = [href, ...activePaths].some((path) =>
+          isActivePath(pathname, path),
+        )
 
         return (
           <li className="header__menu-item" key={href}>
