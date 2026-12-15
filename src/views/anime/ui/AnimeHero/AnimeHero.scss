@@ -2,11 +2,12 @@
   position: relative;
   display: grid;
   min-height: fluid(800, 420);
+  border-radius: var(--border-radius-l);
 
   &__image {
     object-fit: cover;
     object-position: center 30%;
-    border-radius: var(--border-radius-l);
+    border-radius: inherit;
   }
 
   &__body {
@@ -18,7 +19,7 @@
     padding: fluid(40, 12);
     text-align: center;
     background: linear-gradient(transparent 25%, var(--color-black-08));
-    border-radius: var(--border-radius-l);
+    border-radius: inherit;
   }
 
   &__actions {
