@@ -48,7 +48,7 @@ const SliderNavigation = ({
     >
       <Button
         className="slider-navigation__arrow-button"
-        variant="black-10"
+        variant="black-09"
         iconName="arrow-left"
         label={labels.previous}
         isLabelHidden
@@ -75,7 +75,7 @@ const SliderNavigation = ({
       )}
       <Button
         className="slider-navigation__arrow-button"
-        variant="black-10"
+        variant="black-09"
         iconName="arrow-right"
         label={labels.next}
         isLabelHidden

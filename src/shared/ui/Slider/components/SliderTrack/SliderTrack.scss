@@ -1,9 +1,22 @@
 .slider {
   position: relative;
+  min-width: 0;
+  contain: inline-size;
 
-  &__swiper {
+  &__swiper.swiper {
     overflow-x: clip;
     overflow-y: visible;
+    padding: 4px 2px;
+    margin: -4px -2px;
+
+    @include mobile-above {
+      overflow-clip-margin: 4px;
+    }
+  }
+
+  &__list.swiper-wrapper,
+  &__item.swiper-slide {
+    height: auto;
   }
 
   &--beyond-the-viewport-on-mobile-s {

@@ -1,6 +1,10 @@
 html {
   scroll-padding-top: fluid(112, 88);
 
+  @include mobile {
+    overflow-x: clip;
+  }
+
   &:has(.hero) {
     scroll-snap-type: y proximity;
   }

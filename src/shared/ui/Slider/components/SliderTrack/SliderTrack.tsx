@@ -25,7 +25,7 @@ const SliderTrack = ({
   navigation,
   variant = "default",
   params,
-  isBeyondTheViewportOnMobileS = true,
+  isBeyondTheViewportOnMobileS = false,
   hasScrollbarOnMobile = true,
 }: SliderTrackProps) => {
   const slides = Children.toArray(children)
