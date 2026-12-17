@@ -70,7 +70,7 @@ const AnimePosterPreview = ({
         )}
         {"duration" in rest && (
           <div className="anime-poster-preview__info-item">
-            <dt className="anime-poster-preview__label">Длительность</dt>
+            <dt className="anime-poster-preview__label">Время</dt>
             <dd className="anime-poster-preview__value">
               {formatDuration(rest.duration, "ru")}
             </dd>

@@ -1,12 +1,14 @@
 import AnimeSection from "../AnimeSection"
 
+import "./Description.scss"
+
 interface DescriptionProps {
   text: string
 }
 
 const Description = ({ text }: DescriptionProps) => (
   <AnimeSection title="Описание">
-    <p>{text}</p>
+    <p className="description">{text}</p>
   </AnimeSection>
 )
 
