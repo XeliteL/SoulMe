@@ -6,7 +6,11 @@ import Button from "@/shared/ui/Button"
 
 import "./AnimeHero.scss"
 
-const AnimeHero = ({ anime }: { anime: Anime }) => {
+interface AnimeHeroProps {
+  anime: Anime
+}
+
+const AnimeHero = ({ anime }: AnimeHeroProps) => {
   const banner = bannerCards.find(({ animeId }) => animeId === anime.id)
 
   return (

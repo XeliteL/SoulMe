@@ -9,7 +9,11 @@ import Seasons from "../Seasons"
 
 import "./AnimePage.scss"
 
-const AnimePage = ({ anime }: { anime: Anime }) => (
+interface AnimePageProps {
+  anime: Anime
+}
+
+const AnimePage = ({ anime }: AnimePageProps) => (
   <article className="anime-page container">
     <AnimeHero anime={anime} />
     <div className="anime-page__body">

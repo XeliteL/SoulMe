@@ -9,7 +9,11 @@ import AnimeSection from "../AnimeSection"
 
 import "./AnimeInfo.scss"
 
-const AnimeInfo = ({ anime }: { anime: Anime }) => (
+interface AnimeInfoProps {
+  anime: Anime
+}
+
+const AnimeInfo = ({ anime }: AnimeInfoProps) => (
   <aside className="anime-info">
     <AnimeSection title="О тайтле">
       <dl className="anime-info__list">

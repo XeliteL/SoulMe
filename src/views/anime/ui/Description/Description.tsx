@@ -1,6 +1,10 @@
 import AnimeSection from "../AnimeSection"
 
-const Description = ({ text }: { text: string }) => (
+interface DescriptionProps {
+  text: string
+}
+
+const Description = ({ text }: DescriptionProps) => (
   <AnimeSection title="Описание">
     <p>{text}</p>
   </AnimeSection>
