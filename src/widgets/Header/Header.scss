@@ -101,60 +101,6 @@
     }
   }
 
-  &__menu {
-    border-radius: var(--border-radius-l);
-
-    @include laptop {
-      border-radius: var(--border-radius-m);
-    }
-
-    @include tablet-above {
-      padding: fluid(8, 6);
-      background-color: var(--color-black-06);
-      outline: var(--border-width-m) solid var(--color-black-12);
-    }
-
-    @include tablet {
-      display: flex;
-      justify-content: center;
-      height: 100%;
-      border-radius: 0;
-    }
-
-    &-list {
-      display: flex;
-      align-items: center;
-      column-gap: fluid(8, 4);
-
-      @include tablet {
-        flex-direction: column;
-        row-gap: 16px;
-        margin-block: auto;
-      }
-    }
-
-    &-link {
-      padding: fluid-to-laptop(12, 10) fluid-to-laptop(16, 12);
-      color: var(--color-gray-75);
-      border-radius: var(--border-radius-s);
-
-      @include tablet {
-        font-size: 20px;
-      }
-
-      @include hover {
-        color: var(--color-white);
-        background-color: var(--color-turquoise-45);
-      }
-
-      &.is-active {
-        font-weight: 500;
-        color: var(--color-white);
-        background-color: var(--color-black-10);
-      }
-    }
-  }
-
   &__actions {
     display: flex;
     flex-direction: row;

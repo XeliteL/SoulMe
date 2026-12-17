@@ -23,9 +23,7 @@ const Header = ({ isFixed }: HeaderProps) => {
       <div className="header__inner container">
         <Logo className="header__logo" loading="eager" />
         <dialog className="header__overlay-menu-dialog" id="header-menu">
-          <nav className="header__menu" aria-label="Основная навигация">
-            <HeaderMenu />
-          </nav>
+          <HeaderMenu />
         </dialog>
         <div className="header__actions">
           <div className="header__actions__buttons-container">
