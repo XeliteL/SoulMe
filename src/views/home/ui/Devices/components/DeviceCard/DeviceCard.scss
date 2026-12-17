@@ -6,10 +6,10 @@
   background:
     linear-gradient(
       222deg,
-      rgb(0 200 186 / 0.5) -208.03%,
-      rgb(0 200 186 / 0) 41.32%
+      var(--color-device-card-glow) -208.03%,
+      transparent 41.32%
     ),
-    var(--color-black-06);
+    var(--color-black-05);
 
   @include laptop {
     border-radius: var(--border-radius-m);
@@ -26,7 +26,7 @@
 
     @include square(fluid(72, 44));
 
-    background-color: var(--color-black-08);
+    background-color: var(--color-black-07);
     border: var(--border-width-xs) solid var(--color-black-12);
     border-radius: var(--border-radius-l);
 
