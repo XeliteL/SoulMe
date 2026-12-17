@@ -14,8 +14,11 @@
   --color-turquoise-95: #f0fdfa;
   --color-turquoise-99: #fcfffe;
 
+  --color-black-05: #0d0d0d;
   --color-black-06: #0f0f0f;
+  --color-black-07: #101010;
   --color-black-08: #141414;
+  --color-black-09: #161616;
   --color-black-10: #1a1a1a;
   --color-black-12: #1f1f1f;
   --color-black-15: #262626;
@@ -31,6 +34,17 @@
   --color-gray-95: #f1f1f3;
   --color-gray-97: #f7f7f8;
   --color-gray-99: #fcfcfd;
+
+  --color-device-card-glow: rgb(0 220 200 / 0.5);
+  --color-auth-banner-correction: #040404;
+  --gradient-banner-overlay: linear-gradient(
+    90deg,
+    var(--color-black-05) 2.42%,
+    rgb(17 15 15 / 0.98) 11.15%,
+    rgb(18 26 25 / 0.95) 24.39%,
+    rgb(10 55 52 / 0.8) 32.9%,
+    rgb(0 32 30 / 0.4) 100%
+  );
 
   --border: var(--border-width-xs) solid var(--color-black-15);
 
