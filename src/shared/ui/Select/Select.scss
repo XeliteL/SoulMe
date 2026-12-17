@@ -84,6 +84,7 @@
 
   &__dropdown {
     position: absolute;
+    box-shadow: var(--shadow-overlay);
     top: calc(100% + 4px);
     display: grid;
     row-gap: 4px;

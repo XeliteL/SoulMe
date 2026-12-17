@@ -6,6 +6,7 @@
   background-color: var(--color-black-07);
   border: var(--border);
   border-radius: var(--border-radius-m);
+  box-shadow: var(--shadow-overlay);
 
   &__header {
     display: grid;

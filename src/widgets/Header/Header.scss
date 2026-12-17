@@ -11,6 +11,7 @@
     padding-block: 8px;
     background-color: var(--color-black-07);
     border-color: var(--color-black-15);
+    box-shadow: var(--shadow-subtle);
   }
 
   @supports (animation-timeline: scroll()) {
@@ -29,7 +30,7 @@
   @supports not (animation-timeline: scroll()) {
     transition-duration: var(--transition-duration);
     transition-property:
-      padding-block, background-color, border-color;
+      padding-block, background-color, border-color, box-shadow;
 
     &.is-scrolled {
       @include scrolled;

@@ -79,6 +79,7 @@
 
   &__panel {
     position: absolute;
+    box-shadow: var(--shadow-overlay);
     inset-inline: 0;
     z-index: 10;
     padding: fluid(6, 4);

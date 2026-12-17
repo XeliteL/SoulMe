@@ -30,6 +30,7 @@
 
   &__panel {
     position: fixed;
+    box-shadow: var(--shadow-subtle);
     z-index: 2;
     box-sizing: border-box;
     width: max-content;
