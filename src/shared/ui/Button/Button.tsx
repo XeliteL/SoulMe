@@ -13,7 +13,15 @@ interface ButtonProps {
   name?: string
   value?: string
   target?: HTMLAttributeAnchorTarget
-  variant?: "" | "transparent" | "black-10" | "black-08" | "black-06"
+  variant?:
+    | ""
+    | "transparent"
+    | "black-10"
+    | "black-09"
+    | "black-08"
+    | "black-07"
+    | "black-06"
+    | "black-05"
   label?: string
   mobileLabel?: string
   isLabelHidden?: boolean

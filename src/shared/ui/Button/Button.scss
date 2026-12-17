@@ -27,7 +27,7 @@
 
   &:disabled {
     color: var(--color-gray-60);
-    background-color: var(--color-black-06);
+    background-color: var(--color-black-05);
     cursor: not-allowed;
     pointer-events: none;
   }
@@ -50,29 +50,48 @@
     }
   }
 
+  &--black-05,
   &--black-06,
+  &--black-07,
   &--black-08,
+  &--black-09,
   &--black-10 {
-    border: var(--border-width-s) solid var(--color-black-15);
+    border: var(--border);
+  }
+
+  &--black-05 {
+    background-color: var(--color-black-05);
   }
 
   &--black-06 {
     background-color: var(--color-black-06);
   }
 
+  &--black-07 {
+    background-color: var(--color-black-07);
+  }
+
   &--black-08 {
     background-color: var(--color-black-08);
+  }
+
+  &--black-09 {
+    background-color: var(--color-black-09);
   }
 
   &--black-10 {
     background-color: var(--color-black-10);
   }
 
+  &--black-05,
   &--black-06,
+  &--black-07,
+  &--black-08,
+  &--black-09,
   &--black-10,
   &--transparent {
     @include hover {
-      background-color: var(--color-turquoise-45);
+      background-color: var(--color-turquoise-50);
     }
   }
 
