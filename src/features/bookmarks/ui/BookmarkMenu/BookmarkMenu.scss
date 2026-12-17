@@ -17,9 +17,9 @@
 
   &.is-compact {
     > .button[aria-expanded="true"] {
-        border-radius: var(--border-radius-xl);
-        background-color: var(--color-turquoise-50);
-      }
+      border-radius: var(--border-radius-xl);
+      background-color: var(--color-turquoise-50);
+    }
 
     .bookmark-menu__panel {
       position: fixed;
@@ -96,6 +96,14 @@
       @include hide;
 
       scale: 1 0;
+      pointer-events: none;
+    }
+
+    &:popover-open {
+      @starting-style {
+        opacity: 0;
+        scale: 1 0;
+      }
     }
   }
 

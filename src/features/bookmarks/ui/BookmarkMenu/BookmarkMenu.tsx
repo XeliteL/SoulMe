@@ -45,8 +45,21 @@ const BookmarkMenu = ({ className, variant }: BookmarkMenuProps) => {
     if (!isCompact || !panel || !button) return
 
     if (!isExpanded) {
-      panel.hidePopover()
-      return
+      if (!panel.matches(":popover-open")) return
+
+      let cancelled = false
+
+      const animations = panel.getAnimations()
+
+      void Promise.allSettled(
+        animations.map((animation) => animation.finished),
+      ).then(() => {
+        if (!cancelled) panel.hidePopover()
+      })
+
+      return () => {
+        cancelled = true
+      }
     }
 
     panel.showPopover()
