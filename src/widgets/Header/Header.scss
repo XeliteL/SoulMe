@@ -9,7 +9,7 @@
 
   @mixin scrolled {
     padding-block: 8px;
-    background-color: var(--color-black-08);
+    background-color: var(--color-black-07);
     border-color: var(--color-black-15);
   }
 
@@ -57,7 +57,7 @@
     width: 100%;
     height: 100%;
     padding: var(--container-padding-x);
-    background-color: var(--color-black-20);
+    background-color: var(--color-black-05);
     border: none;
     transition-duration: var(--transition-duration-longer);
     transition-behavior: allow-discrete;

@@ -5,7 +5,7 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   min-height: 100dvh;
-  background-color: var(--color-black-08);
+  background-color: var(--color-black-07);
 
   @include tablet {
     --authEmblemSize: min(#{fluid(500, 250)}, 25dvh);

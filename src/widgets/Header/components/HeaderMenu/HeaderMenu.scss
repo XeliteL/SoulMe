@@ -1,4 +1,5 @@
 .header-menu {
+  padding: fluid(8, 6);
   border-radius: var(--border-radius-l);
 
   @include laptop {
@@ -6,9 +7,8 @@
   }
 
   @include tablet-above {
-    padding: fluid(8, 6);
-    background-color: var(--color-black-06);
-    outline: var(--border-width-m) solid var(--color-black-12);
+    background-color: var(--color-black-05);
+    outline: var(--border-width-s) solid var(--color-black-12);
   }
 
   @include tablet {
@@ -31,7 +31,7 @@
   }
 
   &__link {
-    padding: fluid-to-laptop(12, 10) fluid-to-laptop(16, 12);
+    padding: fluid-to-laptop(10, 8) fluid-to-laptop(14, 10);
     color: var(--color-gray-75);
     border-radius: var(--border-radius-s);
 

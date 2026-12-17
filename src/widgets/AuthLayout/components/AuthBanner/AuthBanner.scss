@@ -9,9 +9,12 @@
   );
 
   background:
-    linear-gradient(180deg, var(--color-black-08) 0%, rgb(20 20 20 / 0) 75%),
-    linear-gradient(180deg, rgb(20 20 20 / 0) 25%, var(--color-black-08) 100%),
-    var(--authBannerBackgroundImage) 50% / cover no-repeat;
+    linear-gradient(180deg, var(--color-black-07) 0%, transparent 75%),
+    linear-gradient(180deg, transparent 25%, var(--color-black-07) 100%),
+    var(--authBannerBackgroundImage) 50% / cover no-repeat
+      var(--color-auth-banner-correction);
+  /* Match the collage gaps to the page before applying the gradients. */
+  background-blend-mode: normal, normal, difference;
 
   @include laptop {
     --authBannerBackgroundImage: image-set(

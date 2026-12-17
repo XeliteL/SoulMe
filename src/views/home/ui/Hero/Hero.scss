@@ -7,6 +7,7 @@
   padding-bottom: var(--section-padding-y);
   min-height: 100vh;
   text-align: center;
+  background-color: var(--color-black-07);
   /* stylelint-enable declaration-no-important */
 
   @supports (min-height: 100svh) {
@@ -27,8 +28,8 @@
     padding-top: fluid(195, 150);
     padding-bottom: fluid(60, 50);
     background:
-      linear-gradient(180deg, #141414 0%, rgb(20 20 20 / 0) 75%),
-      linear-gradient(180deg, rgb(20 20 20 / 0) 25%, #141414 100%),
+      linear-gradient(180deg, var(--color-black-07) 0%, transparent 75%),
+      linear-gradient(180deg, transparent 25%, var(--color-black-07) 100%),
       var(--heroBackgroundImage) 50% / cover no-repeat;
 
     @include laptop {

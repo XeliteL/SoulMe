@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   padding: fluid(16, 8) fluid(16, 6);
-  background-color: var(--color-black-10);
+  background-color: var(--color-black-09);
   border: var(--border);
   border-radius: var(--border-radius-l);
   overflow: visible;
@@ -42,8 +42,8 @@
       content: "";
       background-image: linear-gradient(
         180deg,
-        rgb(20 20 20 / 0) 0%,
-        var(--color-black-10) 100%
+        transparent 0%,
+        var(--color-black-09) 100%
       );
       opacity: var(--categoryCardImagesGradientOpacity);
       transition: opacity var(--transition-duration) ease-in-out;
