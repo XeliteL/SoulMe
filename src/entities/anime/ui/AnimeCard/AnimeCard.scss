@@ -5,8 +5,8 @@
   container-type: inline-size;
   display: flex;
   flex-direction: column;
-  padding: fluid(16, 8) fluid(16, 6) 0;
-  background-color: var(--color-black-10);
+  padding: fluid(14, 8) fluid(14, 6) 0;
+  background-color: var(--color-black-09);
   border: var(--border);
   border-radius: var(--border-radius-l);
   overflow: visible;
@@ -40,8 +40,7 @@
 
     &-container {
       position: relative;
-      border-radius: var(--border-radius-s);
-      overflow: hidden;
+      clip-path: inset(0 round var(--border-radius-s));
 
       @include laptop {
         border-radius: var(--border-radius-xs);
@@ -53,8 +52,8 @@
         content: "";
         background-image: linear-gradient(
           180deg,
-          rgb(20 20 20 / 0) 0%,
-          var(--color-black-10) 100%
+          transparent 0%,
+          var(--color-black-09) 100%
         );
         opacity: var(--animeCardImagesGradientOpacity);
         transition: opacity var(--transition-duration) ease-in-out;

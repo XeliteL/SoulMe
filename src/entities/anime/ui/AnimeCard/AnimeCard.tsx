@@ -86,7 +86,7 @@ const AnimeCard = ({
         ) : (
           <>
             {duration && (
-              <Badge iconName="duration" iconLabel="Длительность" hasFillIcon>
+              <Badge iconName="clock" iconLabel="Длительность" hasFillIcon>
                 {"episodes" in rest ? (
                   <>
                     <span className="anime-card__full">{duration}</span>

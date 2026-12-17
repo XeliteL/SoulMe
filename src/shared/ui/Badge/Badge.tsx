@@ -9,7 +9,7 @@ interface BadgeProps {
   className?: string
   variant?: "" | "accent" | "accent-round" | "favorite"
   children?: ReactNode
-  iconName?: "duration" | "views" | "heart"
+  iconName?: "clock" | "views" | "heart"
   hasFillIcon?: boolean
   iconLabel?: string
 }
