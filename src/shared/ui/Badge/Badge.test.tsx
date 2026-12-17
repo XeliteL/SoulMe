@@ -11,7 +11,7 @@ afterEach(() => {
 describe("Badge", () => {
   it("reads the icon label before the value", () => {
     const { container } = render(
-      <Badge iconName="duration" iconLabel="Длительность">
+      <Badge iconName="clock" iconLabel="Длительность">
         24 серии
       </Badge>,
     )
