@@ -12,5 +12,9 @@
     display: inline-flex;
     align-items: center;
     gap: fluid(6, 4);
+
+    .checkbox:has(input:not(:checked)) {
+      color: var(--color-gray-60);
+    }
   }
 }

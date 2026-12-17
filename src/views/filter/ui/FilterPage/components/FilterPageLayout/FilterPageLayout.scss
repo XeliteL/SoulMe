@@ -4,8 +4,12 @@
     grid-template-columns: minmax(0, 1fr) repeat(3, auto);
     grid-template-areas: "title view filter sort";
     align-items: center;
-    gap: fluid(10, 5);
-    padding-block-end: fluid(10, 5);
+    gap: fluid(15, 10);
+
+    .filter-page__filter-toggle.button,
+    .sort-menu .dropdown__button.button {
+      background-color: transparent;
+    }
 
     @include tablet-above {
       grid-template-columns: minmax(0, 1fr) repeat(2, auto);

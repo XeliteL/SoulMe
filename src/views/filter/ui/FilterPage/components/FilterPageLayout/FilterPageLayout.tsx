@@ -81,6 +81,7 @@ const FilterPageLayout = ({
             variant="black-06"
             label="Фильтр"
             iconName="filter"
+            hasFillIcon
             isExpanded={isFilterOpen}
             controls="catalog-filter"
             ref={filterButtonRef}

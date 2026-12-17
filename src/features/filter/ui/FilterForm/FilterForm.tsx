@@ -118,7 +118,7 @@ const FilterForm = ({ animeIds, filter }: FilterFormProps) => {
             className="filter-form__button"
             href={hasAppliedFilters ? resetHref : undefined}
             type={hasAppliedFilters ? undefined : "reset"}
-            variant="black-06"
+            variant="black-09"
             label="Сбросить"
           />
           <Button

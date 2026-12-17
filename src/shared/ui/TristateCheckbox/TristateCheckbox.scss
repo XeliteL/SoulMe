@@ -8,6 +8,10 @@
   color: var(--color-gray-60);
   transition: color var(--transition-duration);
 
+  &:has(.tristate-checkbox__icon) {
+    color: var(--color-white);
+  }
+
   @include hover {
     color: var(--color-white);
 

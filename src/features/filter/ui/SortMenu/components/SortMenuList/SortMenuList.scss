@@ -2,15 +2,17 @@
   font-size: 18px;
   display: grid;
   gap: fluid(3, 2);
-  padding: fluid(8, 4) 2px;
+  padding-block: fluid(7, 4);
 
   &__link {
     display: flex;
     align-items: center;
     column-gap: fluid(10, 8);
-    padding: fluid(10, 6);
+    padding: fluid(8, 6);
+    color: var(--color-gray-60);
     border-radius: var(--border-radius-l);
-    transition: background-color var(--transition-duration);
+    transition-property: color, background-color;
+    transition-duration: var(--transition-duration);
     text-decoration: none;
 
     @include radio-marker;
@@ -23,6 +25,8 @@
     }
 
     &[aria-current="true"] {
+      color: var(--color-white);
+
       @include radio-marker-checked;
     }
   }

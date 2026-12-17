@@ -23,7 +23,7 @@ const RandomAnimeButton = ({ className, animeIds }: RandomAnimeButtonProps) => {
   return (
     <Button
       className={className}
-      variant="black-10"
+      variant="black-06"
       iconName="cube"
       label="Случайное аниме"
       isLabelHidden

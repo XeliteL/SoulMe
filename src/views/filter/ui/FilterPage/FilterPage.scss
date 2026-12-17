@@ -11,12 +11,11 @@
 
   &__header {
     display: flex;
-    gap: fluid(10, 5);
+    gap: fluid(8, 5);
   }
 
   &__search {
     width: 100%;
-    margin-block-end: fluid(20, 10);
   }
 
   &__views {
@@ -51,18 +50,20 @@
   &__settings {
     border: var(--border);
     border-radius: var(--border-radius-xl);
-    background-color: var(--color-black-06);
+    background-color: var(--color-black-09);
   }
 
   &__results.section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    padding: fluid(20, 10) fluid(25, 8);
+    padding: fluid(15, 10);
     gap: fluid(15, 10);
     animation: none;
   }
 
   &__settings {
-    color: var(--color-gray-60);
+    color: var(--color-white);
 
     @include tablet-above {
       position: sticky;
@@ -87,7 +88,7 @@
       overflow: auto;
       overscroll-behavior: contain;
       color: var(--color-white);
-      background-color: var(--color-black-06);
+      background-color: var(--color-black-05);
       border: 0;
       border-radius: 0;
 
@@ -120,7 +121,7 @@
 
   &__filter-toggle.button {
     display: none;
-    color: var(--color-gray-60);
+    color: var(--color-white);
     padding: fluid(14, 6);
     border: var(--border);
     border-radius: var(--border-radius-l);
@@ -130,13 +131,11 @@
     }
 
     @include hover {
-      background-color: var(--color-black-06);
       border-color: var(--color-turquoise-50);
       border-radius: var(--border-radius-xl);
     }
 
     &[aria-expanded="true"] {
-      color: var(--color-white);
       border-radius: var(--border-radius-xl);
     }
   }
