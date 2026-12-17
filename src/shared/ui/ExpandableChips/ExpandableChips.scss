@@ -30,6 +30,19 @@
     border-radius: var(--border-radius-s);
   }
 
+  &__item--large {
+    padding: fluid(8, 4);
+    font-size: fluid(16, 14);
+  }
+
+  &__item--black-06 {
+    background-color: var(--color-black-06);
+  }
+
+  &__item--black-08 {
+    background-color: var(--color-black-08);
+  }
+
   &__button {
     background-color: transparent;
     color: inherit;

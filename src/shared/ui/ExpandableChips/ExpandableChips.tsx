@@ -11,12 +11,16 @@ interface ExpandableChipsProps {
   className?: string
   items: { id: string; label: ReactNode }[]
   lines?: number
+  chipSize?: "small" | "large"
+  chipBackground?: "transparent" | "black-06" | "black-08"
 }
 
 const ExpandableChips = ({
   className,
   items = [],
   lines = 2,
+  chipSize = "small",
+  chipBackground = "transparent",
 }: ExpandableChipsProps) => {
   const id = useId()
   const chipsRef = useRef<HTMLUListElement>(null)
@@ -61,6 +65,10 @@ const ExpandableChips = ({
     return () => observer.disconnect()
   }, [items, lines])
 
+  const itemClassName = classNames("expandable-chips__item", {
+    [`expandable-chips__item--${chipSize}`]: chipSize,
+    [`expandable-chips__item--${chipBackground}`]: chipBackground,
+  })
   const visibleItems = isExpanded ? items : items.slice(0, visibleCount)
   const showToggle = visibleCount < items.length || isExpanded
 
@@ -73,7 +81,7 @@ const ExpandableChips = ({
       >
         {items &&
           visibleItems.map(({ id, label }) => (
-            <li className="expandable-chips__item" key={id}>
+            <li className={itemClassName} key={id}>
               {label}
             </li>
           ))}
@@ -99,7 +107,7 @@ const ExpandableChips = ({
       >
         {items &&
           items.map(({ id, label }) => (
-            <li className="expandable-chips__item" key={id}>
+            <li className={itemClassName} key={id}>
               {label}
             </li>
           ))}
