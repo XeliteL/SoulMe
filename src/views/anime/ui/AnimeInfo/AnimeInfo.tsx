@@ -1,9 +1,5 @@
-import {
-  ageRatings,
-  type Anime,
-  genreLabels,
-  statusLabels,
-} from "@/entities/anime"
+import { type Anime, genreLabels, statusLabels } from "@/entities/anime"
+import ExpandableChips from "@/shared/ui/ExpandableChips"
 
 import AnimeSection from "../AnimeSection"
 
@@ -15,7 +11,7 @@ interface AnimeInfoProps {
 
 const AnimeInfo = ({ anime }: AnimeInfoProps) => (
   <aside className="anime-info">
-    <AnimeSection title="О тайтле">
+    <AnimeSection title="О тайтле" isTitleHidden>
       <dl className="anime-info__list">
         <dt>Статус</dt>
         <dd>{statusLabels[anime.status]}</dd>
@@ -35,12 +31,18 @@ const AnimeInfo = ({ anime }: AnimeInfoProps) => (
             <dd>{anime.duration} мин</dd>
           </>
         )}
-        <dt>Рейтинг SoulMe</dt>
+        <dt>Рейтинг</dt>
         <dd>{anime.rating.value} / 10</dd>
-        <dt>Возрастной рейтинг</dt>
-        <dd>{ageRatings[anime.ageRating].label}</dd>
         <dt>Жанры</dt>
-        <dd>{anime.genres.map((genre) => genreLabels[genre]).join(", ")}</dd>
+        <dd>
+          <ExpandableChips
+            items={anime.genres.map((genre) => ({
+              id: genre,
+              label: genreLabels[genre],
+            }))}
+            chipSize="large"
+          />
+        </dd>
       </dl>
     </AnimeSection>
   </aside>
