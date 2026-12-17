@@ -1,0 +1,56 @@
+.anime-banner {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  text-align: center;
+  border-radius: var(--border-radius-l);
+
+  &--catalog {
+    --fade-start: 0%;
+
+    width: 100%;
+    aspect-ratio: 1605 / 835;
+    min-height: fluid(835, 468);
+    row-gap: fluid(30, 20);
+    padding: fluid-to-laptop(106, 84) fluid(50, 24);
+    background-color: var(--color-black-07);
+
+    @include mobile {
+      padding-block: 16px;
+    }
+  }
+
+  &--hero {
+    --fade-start: 25%;
+
+    min-height: fluid(800, 420);
+    gap: 12px;
+    padding: fluid(40, 12);
+    background-color: var(--color-black-07);
+
+    .anime-banner__image {
+      object-position: center 30%;
+    }
+  }
+
+  &__image {
+    z-index: -1;
+    object-fit: cover;
+    border-radius: var(--border-radius-l) var(--border-radius-l) 0 0;
+    mask-image: linear-gradient(
+      black var(--fade-start),
+      transparent calc(100% - var(--border-radius-l))
+    );
+  }
+
+  &__body {
+    display: grid;
+    row-gap: fluid-to-laptop(4, 2);
+  }
+
+  &__description {
+    max-width: fluid-to-laptop(1194, 960);
+  }
+}

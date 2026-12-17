@@ -75,7 +75,7 @@ export type Anime =
       released: AnimeRelease
     } & AnimeRuntime)
 
-export interface AnimeBanner {
+export interface AnimeBannerData {
   animeId: string
   description: string
   imgSrc: string

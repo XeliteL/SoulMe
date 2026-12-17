@@ -1,5 +1,12 @@
-import { AnimeBannerCard, bannerCards, getAnimeById } from "@/entities/anime"
+import {
+  AnimeBanner,
+  bannerCards,
+  getAnimeById,
+  getAnimeHref,
+  getAnimePlayerHref,
+} from "@/entities/anime"
 import { BookmarkMenu, BookmarkToggle } from "@/features/bookmarks"
+import Button from "@/shared/ui/Button"
 import Section from "@/shared/ui/Section"
 import Slider from "@/shared/ui/Slider"
 
@@ -26,15 +33,32 @@ const CatalogBanner = () => {
         isBeyondTheViewportOnMobileS={false}
       >
         {slides.map(({ anime, description, imgSrc }, index) => (
-          <AnimeBannerCard
-            anime={anime}
+          <AnimeBanner
+            variant="catalog"
+            title={anime.title}
             description={description}
             imgSrc={imgSrc}
             actions={
-              <>
-                <BookmarkToggle animeId={anime.id} view="bookmarks" />{" "}
-                <BookmarkMenu animeId={anime.id} variant="compact" />
-              </>
+              <div className="catalog-banner__footer">
+                <Button
+                  className="catalog-banner__play-button"
+                  href={getAnimePlayerHref(anime.id)}
+                  iconName="play"
+                  label="Смотреть"
+                  hasFillIcon
+                />
+                <div className="catalog-banner__actions">
+                  <BookmarkToggle animeId={anime.id} view="bookmarks" />
+                  <BookmarkMenu animeId={anime.id} variant="compact" />
+                  <Button
+                    variant="black-06"
+                    iconName="information"
+                    label="Информация"
+                    href={getAnimeHref(anime.id)}
+                    isLabelHidden
+                  />
+                </div>
+              </div>
             }
             loading={index === 0 ? "eager" : undefined}
             key={anime.id}

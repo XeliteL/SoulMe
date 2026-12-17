@@ -1,6 +1,6 @@
-import type { AnimeBanner } from "../model/types"
+import type { AnimeBannerData } from "../model/types"
 
-export const bannerCards: AnimeBanner[] = [
+export const bannerCards: AnimeBannerData[] = [
   {
     animeId: "soul-eater",
     description:

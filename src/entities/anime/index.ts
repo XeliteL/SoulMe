@@ -11,13 +11,13 @@ export { getReleaseYear } from "./lib/getReleaseYear"
 export type {
   Anime,
   AnimeAgeRating,
-  AnimeBanner,
+  AnimeBannerData,
   AnimeGenre,
   AnimeStatus,
   AnimeTag,
   AnimeType,
 } from "./model/types"
-export { default as AnimeBannerCard } from "./ui/AnimeBannerCard"
+export { default as AnimeBanner } from "./ui/AnimeBanner"
 export { default as AnimeCard } from "./ui/AnimeCard"
 export { default as AnimePosterCard } from "./ui/AnimePosterCard"
 export { default as AnimeRowCard } from "./ui/AnimeRowCard"

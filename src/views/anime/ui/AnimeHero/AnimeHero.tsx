@@ -1,6 +1,4 @@
-import Image from "next/image"
-
-import { type Anime, bannerCards } from "@/entities/anime"
+import { type Anime, AnimeBanner, bannerCards } from "@/entities/anime"
 import { BookmarkMenu, BookmarkToggle } from "@/features/bookmarks"
 import Button from "@/shared/ui/Button"
 
@@ -15,28 +13,24 @@ const AnimeHero = ({ anime }: AnimeHeroProps) => {
 
   return (
     <header className="anime-hero" id="player">
-      <Image
-        className="anime-hero__image"
-        src={banner?.imgSrc ?? anime.imgSrc}
-        alt=""
-        sizes="100vw"
-        fill
+      <AnimeBanner
+        variant="hero"
+        title={anime.title}
+        imgSrc={banner?.imgSrc ?? anime.imgSrc}
         loading="eager"
-        fetchPriority="high"
+        actions={
+          <div className="anime-hero__actions">
+            <Button
+              label={anime.status === "announced" ? "Анонс" : "Смотреть"}
+              iconName="play"
+              hasFillIcon
+              disabled
+            />
+            <BookmarkToggle animeId={anime.id} view="bookmarks" />
+            <BookmarkMenu animeId={anime.id} variant="compact" />
+          </div>
+        }
       />
-      <div className="anime-hero__body">
-        <h1 className="h2">{anime.title}</h1>
-        <div className="anime-hero__actions">
-          <Button
-            label={anime.status === "announced" ? "Анонс" : "Смотреть"}
-            iconName="play"
-            hasFillIcon
-            disabled
-          />
-          <BookmarkToggle animeId={anime.id} view="bookmarks" />
-          <BookmarkMenu animeId={anime.id} variant="compact" />
-        </div>
-      </div>
     </header>
   )
 }
