@@ -130,8 +130,8 @@ const Help = ({
   return (
     <span
       className={classNames(className, "help", {
-        "help--solo": variant === "solo",
-        "help--bottom": placement === "bottom",
+        [`help--${variant}`]: variant,
+        [`help--${placement}`]: placement,
       })}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") openPanel()
@@ -166,7 +166,7 @@ const Help = ({
           <span
             className={classNames("help__panel", {
               "help__panel--open": isOpen,
-              "help__panel--solo": variant === "solo",
+              [`help__panel--${variant}`]: variant,
             })}
             id={panelId}
             role="tooltip"

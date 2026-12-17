@@ -61,10 +61,9 @@ const FilterPage = async ({ searchParams }: PageProps<"/catalog/filter">) => {
       <SearchField filter={filter} className="filter-page__search" />
       {items.length > 0 ? (
         <ul
-          className={classNames(
-            "filter-page__titles",
-            `filter-page__titles--${view}`,
-          )}
+          className={classNames("filter-page__titles", {
+            [`filter-page__titles--${view}`]: view,
+          })}
         >
           {items.map((anime) => (
             <li key={anime.id}>

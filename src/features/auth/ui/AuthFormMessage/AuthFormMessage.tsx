@@ -1,3 +1,5 @@
+import classNames from "classnames"
+
 import "./AuthFormMessage.scss"
 
 interface AuthFormMessageProps {
@@ -8,7 +10,9 @@ interface AuthFormMessageProps {
 const AuthFormMessage = ({ message, type = "error" }: AuthFormMessageProps) => {
   return (
     <p
-      className={`auth-form-message auth-form-message--${type}`}
+      className={classNames("auth-form-message", {
+        [`auth-form-message--${type}`]: type,
+      })}
       role={type === "error" ? "alert" : "status"}
     >
       {message}
