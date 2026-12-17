@@ -21,7 +21,7 @@
     @include square(var(--checkboxSize, #{fluid-to-laptop(28, 24)}));
 
     margin: 0;
-    background-color: var(--color-black-06);
+    background-color: var(--color-black-08);
     border: var(--border);
     border-radius: var(--border-radius-xxs);
     color: var(--color-white);

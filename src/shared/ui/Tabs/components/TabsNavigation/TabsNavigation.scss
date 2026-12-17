@@ -9,6 +9,7 @@
   border: var(--border);
   border-radius: var(--border-radius-m);
   width: fit-content;
+  background-color: var(--color-black-09);
 
   @include laptop {
     border-radius: var(--border-radius-s);

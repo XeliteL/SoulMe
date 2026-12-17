@@ -19,7 +19,7 @@
         font-size: fluid-to-laptop(20, 16);
         font-weight: 600;
         color: var(--color-white);
-        background-color: var(--color-black-12);
+        background-color: var(--color-black-08);
         border: var(--border);
         border-radius: var(--border-radius-m);
 
@@ -76,9 +76,9 @@
       height: 1px;
       background: linear-gradient(
         90deg,
-        rgb(0 200 186 / 0) 0%,
+        transparent 0%,
         var(--color-turquoise-45) 16.67%,
-        rgb(0 200 186 / 0) 100%
+        transparent 100%
       );
     }
 
