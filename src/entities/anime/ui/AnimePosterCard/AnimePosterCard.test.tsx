@@ -7,6 +7,8 @@ import { cleanup, render, screen, within } from "@testing-library/react"
 
 const film = {
   kind: "anime",
+  author: "Автор",
+  studio: "Студия",
   id: "sample-film",
   title: "Тестовый фильм",
   originalTitle: "Sample Film",

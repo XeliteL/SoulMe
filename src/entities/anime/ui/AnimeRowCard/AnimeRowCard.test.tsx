@@ -7,6 +7,8 @@ import { cleanup, render, screen } from "@testing-library/react"
 
 const announced = {
   kind: "anime",
+  author: "Автор",
+  studio: "Студия",
   id: "sample",
   title: "Тестовый сериал",
   originalTitle: "Sample Series",
