@@ -9,6 +9,7 @@
     column-gap: fluid-to-laptop(12, 10);
     padding: fluid-to-laptop(12, 8);
     background-color: var(--color-black-05);
+    border: var(--border);
     border-radius: var(--border-radius-l);
 
     @include laptop {
