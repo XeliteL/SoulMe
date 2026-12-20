@@ -40,4 +40,17 @@
       border-radius: inherit;
     }
   }
+
+  &--characters {
+    .slider__scrollbar {
+      position: static;
+      translate: none;
+      margin-block-start: 10px;
+      margin-inline: auto;
+    }
+
+    .slider__item {
+      width: auto;
+    }
+  }
 }

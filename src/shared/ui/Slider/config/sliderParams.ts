@@ -1,6 +1,6 @@
 import type { SwiperOptions } from "swiper/types"
 
-export type SliderVariant = "default" | "banner"
+export type SliderVariant = "default" | "banner" | "characters"
 
 const shared = {
   mousewheel: { forceToAxis: true },
@@ -85,6 +85,25 @@ export const sliderParamsByVariant = {
       delay: 15000,
       disableOnInteraction: true,
       pauseOnMouseEnter: true,
+    },
+  },
+  characters: {
+    ...shared,
+    slidesPerView: "auto",
+    spaceBetween: 10,
+    breakpoints: {
+      768: {
+        spaceBetween: 12,
+      },
+      1025: {
+        spaceBetween: 14,
+      },
+      1200: {
+        spaceBetween: 16,
+      },
+      1441: {
+        spaceBetween: 18,
+      },
     },
   },
 } satisfies Record<SliderVariant, SwiperOptions>

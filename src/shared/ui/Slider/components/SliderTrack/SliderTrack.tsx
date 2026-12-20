@@ -36,7 +36,7 @@ const SliderTrack = ({
 
   return (
     <div
-      className={classNames("slider", {
+      className={classNames("slider", `slider--${variant}`, {
         "slider--beyond-the-viewport-on-mobile-s": isBeyondTheViewportOnMobileS,
       })}
     >
