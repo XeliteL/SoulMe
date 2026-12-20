@@ -1,0 +1,15 @@
+.anime-rating {
+  display: grid;
+  gap: fluid(6, 2);
+  padding: fluid(8, 4);
+  border: var(--border);
+  border-radius: var(--border-radius-l);
+
+  &__caption {
+    display: block;
+  }
+
+  & .icon {
+    --iconSize: #{fluid-to-laptop(22, 18)};
+  }
+}

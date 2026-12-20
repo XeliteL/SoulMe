@@ -4,7 +4,7 @@ import { getAnimeById } from "@/entities/anime"
 
 import AnimePage from "./AnimePage"
 
-import { cleanup, render, screen } from "@testing-library/react"
+import { cleanup, render, screen, within } from "@testing-library/react"
 
 afterEach(() => cleanup())
 
@@ -24,5 +24,19 @@ describe("AnimePage", () => {
     expect(screen.getByText(anime.description)).toBeInTheDocument()
     expect(Boolean(screen.queryByText("Сезоны и серии"))).toBe(series)
     expect(Boolean(screen.queryByText("Длительность"))).toBe(duration)
+  })
+
+  it("показывает внешний рейтинг с пятью звёздами и ссылкой на сервис", () => {
+    const anime = getAnimeById("k-on")
+    if (!anime) throw new Error("k-on")
+    render(<AnimePage anime={anime} />)
+
+    const link = screen.getByRole("link", { name: /AniList/ })
+    expect(link).toHaveAttribute("href", "https://anilist.co/anime/5680/")
+    const rating = within(link).getByRole("img", { name: "Оценка 7,8 из 10" })
+    expect(rating).toHaveAttribute("title", "Средняя оценка — 78%")
+    expect(rating.querySelectorAll(".rating-view__star")).toHaveLength(5)
+    expect(screen.queryByRole("link", { name: /Rotten Tomatoes/ })).toBeNull()
+    expect(screen.getByText("SoulMe").closest("a")).toBeNull()
   })
 })

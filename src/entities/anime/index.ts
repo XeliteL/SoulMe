@@ -1,4 +1,5 @@
 export { animeItems } from "./api/animeItems"
+export { getExternalRatings } from "./api/externalRatings"
 export { getAnimeById } from "./api/getAnimeById"
 export { ageRatingKeys, ageRatings } from "./config/ageRatings"
 export { bannerCards, heroBanners } from "./config/bannerCards"

@@ -1,4 +1,9 @@
 .anime-info {
+  &__ratings-list {
+    display: grid;
+    gap: 6px;
+  }
+
   &__list {
     display: grid;
     gap: fluid(6, 4);
@@ -10,6 +15,15 @@
 
     dd + dt {
       margin-top: 6px;
+    }
+  }
+
+  &__ratings {
+    &--list {
+      display: flex;
+      gap: fluid-to-laptop(10, 4);
+      flex-wrap: wrap;
+      flex-grow: 1;
     }
   }
 }
