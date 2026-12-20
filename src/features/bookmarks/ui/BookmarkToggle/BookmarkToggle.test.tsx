@@ -13,7 +13,7 @@ describe("BookmarkToggle", () => {
     render(<BookmarkToggle animeId="berserk" view="bookmarks" />)
 
     expect(
-      screen.getByRole("button", { name: "В закладках", pressed: false }),
+      screen.getByRole("button", { name: "Закладки", pressed: false }),
     ).toBeInTheDocument()
   })
 
@@ -32,10 +32,10 @@ describe("BookmarkToggle", () => {
   it("keeps the label when pressed", () => {
     render(<BookmarkToggle animeId="berserk" view="bookmarks" />)
 
-    fireEvent.click(screen.getByRole("button", { name: "В закладках" }))
+    fireEvent.click(screen.getByRole("button", { name: "Закладки" }))
 
     expect(
-      screen.getByRole("button", { name: "В закладках", pressed: true }),
+      screen.getByRole("button", { name: "Закладки", pressed: true }),
     ).toBeInTheDocument()
   })
 })

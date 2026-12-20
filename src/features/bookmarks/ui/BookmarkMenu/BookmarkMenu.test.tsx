@@ -41,7 +41,7 @@ describe("BookmarkMenu", () => {
 
     await user.click(getMain())
 
-    expect(getMain()).toHaveTextContent("В закладках")
+    expect(getMain()).toHaveTextContent("Закладки")
     expect(toggle).toHaveAttribute("aria-expanded", "false")
   })
 
@@ -68,7 +68,7 @@ describe("BookmarkMenu", () => {
 
     await user.click(getMain())
     await user.click(toggle)
-    await user.click(panel().getByRole("button", { name: /^В закладках/ }))
+    await user.click(panel().getByRole("button", { name: /^Закладки/ }))
 
     expect(getMain()).toHaveTextContent("Добавить в закладки")
   })
@@ -90,7 +90,7 @@ describe("BookmarkMenu", () => {
     await user.click(toggle)
 
     expect(
-      panel().getByRole("button", { name: "В закладках, убрать из закладок" }),
+      panel().getByRole("button", { name: "Закладки, убрать из закладок" }),
     ).toHaveAttribute("aria-current", "true")
     expect(panel().getByRole("button", { name: "Смотрю" })).not.toHaveAttribute(
       "aria-current",
