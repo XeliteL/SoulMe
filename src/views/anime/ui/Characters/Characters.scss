@@ -1,0 +1,7 @@
+.characters {
+  &__portrait {
+    @include square(fluid(120, 80));
+
+    border-radius: var(--border-radius-l);
+  }
+}

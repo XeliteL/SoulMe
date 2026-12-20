@@ -21,7 +21,7 @@ const AnimePage = ({ anime }: AnimePageProps) => (
       <div className="anime-page__content">
         {"episodes" in anime && <Seasons episodes={anime.episodes} />}
         <Description text={anime.description} />
-        <Characters />
+        <Characters animeId={anime.id} />
         <Reviews />
       </div>
       <div className="anime-page__info">
