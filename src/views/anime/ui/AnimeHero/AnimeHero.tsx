@@ -26,8 +26,10 @@ const AnimeHero = ({ anime }: AnimeHeroProps) => {
               hasFillIcon
               disabled
             />
-            <BookmarkToggle animeId={anime.id} view="bookmarks" />
-            <BookmarkMenu animeId={anime.id} variant="compact" />
+            <div className="anime-hero__bookmarks">
+              <BookmarkToggle animeId={anime.id} view="bookmarks" />
+              <BookmarkMenu animeId={anime.id} variant="compact" />
+            </div>
           </div>
         }
       />

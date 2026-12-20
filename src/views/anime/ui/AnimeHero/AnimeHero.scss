@@ -16,4 +16,9 @@
       }
     }
   }
+
+  &__bookmarks {
+    display: flex;
+    gap: fluid(12, 6);
+  }
 }
