@@ -72,7 +72,12 @@ const FilterPage = async ({ searchParams }: PageProps<"/catalog/filter">) => {
               ) : (
                 <AnimePosterCard
                   {...anime}
-                  actions={<BookmarkMenu animeId={anime.id} />}
+                  actions={
+                    <BookmarkMenu
+                      animeId={anime.id}
+                      backgroundColor="black-07"
+                    />
+                  }
                 />
               )}
             </li>

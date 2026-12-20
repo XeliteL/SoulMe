@@ -1,5 +1,22 @@
 .bookmark-menu {
+  --bookmarkMenuActiveRadius: var(
+    --bookmarkMenuRadius,
+    var(--border-radius-xl)
+  );
+
   position: relative;
+
+  &--black-06 {
+    --bookmarkButtonBackground: var(--color-black-06);
+  }
+
+  &--black-07 {
+    --bookmarkButtonBackground: var(--color-black-07);
+  }
+
+  &--black-09 {
+    --bookmarkButtonBackground: var(--color-black-09);
+  }
 
   &__main,
   &__toggle {
@@ -7,7 +24,7 @@
     gap: fluid(6, 4);
     padding: fluid(4, 2) fluid(6, 4);
     color: var(--color-white);
-    background-color: var(--bookmarkButtonBackground, var(--color-black-06));
+    background-color: var(--bookmarkButtonBackground);
     border: none;
 
     &:focus-visible {
@@ -36,13 +53,13 @@
     display: flex;
     overflow: hidden;
     border: var(--border);
-    border-radius: var(--border-radius-l);
+    border-radius: var(--bookmarkMenuRadius, var(--border-radius-l));
     transition-property: border-color, border-radius;
     transition-duration: var(--transition-duration);
 
     @include hover {
       border-color: var(--color-turquoise-50);
-      border-radius: var(--border-radius-xl);
+      border-radius: var(--bookmarkMenuActiveRadius);
 
       .bookmark-menu__main {
         border-color: var(--color-turquoise-50);
@@ -51,7 +68,8 @@
 
     &:has([aria-expanded="true"]) {
       border-color: var(--color-turquoise-50);
-      border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+      border-radius: var(--bookmarkMenuActiveRadius)
+        var(--bookmarkMenuActiveRadius) 0 0;
 
       .bookmark-menu__main {
         border-color: var(--color-turquoise-50);
@@ -84,11 +102,12 @@
     z-index: 10;
     padding: fluid(6, 4);
     color: var(--color-white);
-    background-color: var(--color-black-06);
+    background-color: var(--bookmarkButtonBackground);
     border: var(--border);
     border-block-start: none;
     border-color: var(--color-turquoise-50);
-    border-radius: 0 0 var(--border-radius-xl) var(--border-radius-xl);
+    border-radius: 0 0 var(--bookmarkMenuActiveRadius)
+      var(--bookmarkMenuActiveRadius);
     transform-origin: top;
     transition-property: opacity, visibility, scale;
     transition-duration: var(--transition-duration);

@@ -20,9 +20,14 @@ interface BookmarkMenuProps {
   className?: string
   animeId: string
   variant?: "" | "compact"
+  backgroundColor?: "black-06" | "black-07" | "black-09"
 }
 
-const BookmarkMenu = ({ className, variant }: BookmarkMenuProps) => {
+const BookmarkMenu = ({
+  className,
+  variant,
+  backgroundColor = "black-06",
+}: BookmarkMenuProps) => {
   const panelId = useId()
   const isCompact = variant === "compact"
   const {
@@ -89,16 +94,21 @@ const BookmarkMenu = ({ className, variant }: BookmarkMenuProps) => {
 
   return (
     <div
-      className={classNames(className, "bookmark-menu", {
-        "is-compact": isCompact,
-      })}
+      className={classNames(
+        className,
+        "bookmark-menu",
+        `bookmark-menu--${backgroundColor}`,
+        {
+          "is-compact": isCompact,
+        },
+      )}
       ref={rootRef}
       onKeyDown={handleKeyDown}
     >
       {isCompact ? (
         <Button
           type="button"
-          variant="black-06"
+          variant={backgroundColor}
           iconName={main.iconName}
           label={currentView ? main.label : "Выбрать маркер"}
           isLabelHidden
