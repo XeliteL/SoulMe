@@ -1,15 +1,17 @@
 .section {
-  scroll-snap-align: start;
-
   display: grid;
   gap: fluid(30, 20);
-  padding-block: var(--section-padding-y);
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      animation: section-reveal linear backwards;
-      animation-timeline: view();
-      animation-range: entry 0 entry 200px;
+  &.container {
+    scroll-snap-align: start;
+    padding-block: var(--section-padding-y);
+
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: section-reveal linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0 entry 200px;
+      }
     }
   }
 
