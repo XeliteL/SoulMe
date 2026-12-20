@@ -1,12 +1,12 @@
 .anime-page {
   display: grid;
-  gap: fluid(80, 32);
+  gap: fluid(50, 20);
   padding-block: var(--section-padding-y);
 
   &__body,
   &__content {
     display: grid;
-    gap: fluid(24, 16);
+    gap: fluid(18, 12);
     min-width: 0;
   }
 
