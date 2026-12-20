@@ -17,6 +17,16 @@
     }
   }
 
+  &--round-tile {
+    --buttonSize: #{fluid-to-laptop(46, 42)};
+
+    column-gap: fluid-to-laptop(12, 10);
+
+    & .button {
+      border-radius: 50%;
+    }
+  }
+
   &--abs-bottom {
     position: absolute;
     z-index: 1;

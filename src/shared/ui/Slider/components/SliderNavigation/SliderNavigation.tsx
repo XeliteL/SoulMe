@@ -23,7 +23,7 @@ const defaultLabels: SliderNavigationLabels = {
 
 interface SliderNavigationProps {
   className?: string
-  variant?: "" | "tile"
+  variant?: "" | "tile" | "round-tile"
   hasPagination?: boolean
   position?: "" | "abs-bottom"
   labels?: SliderNavigationLabels
