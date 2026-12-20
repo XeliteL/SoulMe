@@ -24,7 +24,11 @@
     }
 
     &-filled {
-      --ratingViewStarClipEnd: clamp(0%, calc(100% / 10 * var(--ratingViewValue)), 100%);
+      --ratingViewStarClipEnd: clamp(
+        0%,
+        calc(100% / 10 * var(--ratingViewValue)),
+        100%
+      );
 
       @include abs-cover;
 
