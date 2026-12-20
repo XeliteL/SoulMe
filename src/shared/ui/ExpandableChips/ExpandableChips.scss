@@ -1,6 +1,7 @@
 .expandable-chips {
   &__container {
     position: relative;
+    overflow-x: clip;
   }
 
   display: flex;
