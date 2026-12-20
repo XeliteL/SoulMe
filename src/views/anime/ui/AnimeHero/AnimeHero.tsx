@@ -1,4 +1,4 @@
-import { type Anime, AnimeBanner, bannerCards } from "@/entities/anime"
+import { type Anime, AnimeBanner, heroBanners } from "@/entities/anime"
 import { BookmarkMenu, BookmarkToggle } from "@/features/bookmarks"
 import Button from "@/shared/ui/Button"
 
@@ -9,7 +9,7 @@ interface AnimeHeroProps {
 }
 
 const AnimeHero = ({ anime }: AnimeHeroProps) => {
-  const banner = bannerCards.find(({ animeId }) => animeId === anime.id)
+  const banner = heroBanners.find(({ animeId }) => animeId === anime.id)
 
   return (
     <header className="anime-hero" id="player">
