@@ -3,7 +3,7 @@
   gap: fluid(14, 8);
   padding: fluid(26, 10);
   border: var(--border);
-  border-radius: var(--border-radius-l);
+  border-radius: var(--animeSectionRadius, var(--border-radius-l));
   background-color: var(--color-black-09);
 
   &__title {

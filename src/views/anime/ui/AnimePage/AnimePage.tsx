@@ -1,4 +1,5 @@
 import type { Anime } from "@/entities/anime"
+import { BookmarkMenu } from "@/features/bookmarks"
 
 import AnimeHero from "../AnimeHero"
 import AnimeInfo from "../AnimeInfo"
@@ -23,7 +24,14 @@ const AnimePage = ({ anime }: AnimePageProps) => (
         <Characters />
         <Reviews />
       </div>
-      <AnimeInfo anime={anime} />
+      <div className="anime-page__info">
+        <BookmarkMenu
+          className="anime-page__bookmark"
+          animeId={anime.id}
+          backgroundColor="black-09"
+        />
+        <AnimeInfo anime={anime} />
+      </div>
     </div>
   </article>
 )

@@ -1,7 +1,17 @@
 .anime-page {
+  --animeSectionRadius: var(--border-radius-l);
+
   display: grid;
-  gap: fluid(50, 20);
+  gap: fluid(50, 6);
   padding-block: var(--section-padding-y);
+
+  @include laptop {
+    --animeSectionRadius: var(--border-radius-m);
+  }
+
+  @include mobile {
+    --animeSectionRadius: var(--border-radius-s);
+  }
 
   &__body,
   &__content {
@@ -16,6 +26,23 @@
 
     @include mobile {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__info {
+    --bookmarkMenuRadius: var(--animeSectionRadius);
+
+    display: grid;
+    gap: fluid(18, 12);
+
+    @include mobile {
+      display: contents;
+    }
+  }
+
+  &__bookmark {
+    @include mobile {
+      order: -1;
     }
   }
 }

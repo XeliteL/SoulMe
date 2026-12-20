@@ -5,7 +5,7 @@ import {
   getAnimeHref,
   getAnimePlayerHref,
 } from "@/entities/anime"
-import { BookmarkMenu, BookmarkToggle } from "@/features/bookmarks"
+import { BookmarkMenu } from "@/features/bookmarks"
 import Button from "@/shared/ui/Button"
 import Section from "@/shared/ui/Section"
 import Slider from "@/shared/ui/Slider"
@@ -48,7 +48,6 @@ const CatalogBanner = () => {
                   hasFillIcon
                 />
                 <div className="catalog-banner__actions">
-                  <BookmarkToggle animeId={anime.id} view="bookmarks" />
                   <BookmarkMenu animeId={anime.id} variant="compact" />
                   <Button
                     variant="black-06"

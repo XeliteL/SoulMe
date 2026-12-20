@@ -1,5 +1,4 @@
 import { type Anime, AnimeBanner, heroBanners } from "@/entities/anime"
-import { BookmarkMenu, BookmarkToggle } from "@/features/bookmarks"
 import Button from "@/shared/ui/Button"
 
 import "./AnimeHero.scss"
@@ -19,18 +18,13 @@ const AnimeHero = ({ anime }: AnimeHeroProps) => {
         imgSrc={banner?.imgSrc ?? anime.imgSrc}
         loading="eager"
         actions={
-          <div className="anime-hero__actions">
-            <Button
-              label={anime.status === "announced" ? "Анонс" : "Смотреть"}
-              iconName="play"
-              hasFillIcon
-              disabled
-            />
-            <div className="anime-hero__bookmarks">
-              <BookmarkToggle animeId={anime.id} view="bookmarks" />
-              <BookmarkMenu animeId={anime.id} variant="compact" />
-            </div>
-          </div>
+          <Button
+            className="anime-hero__actions"
+            label={anime.status === "announced" ? "Анонс" : "Смотреть"}
+            iconName="play"
+            hasFillIcon
+            disabled
+          />
         }
       />
     </header>

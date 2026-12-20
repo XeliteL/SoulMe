@@ -1,24 +1,7 @@
 .anime-hero {
   &__actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: fluid(12, 6);
-
     @include mobile {
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
       width: 100%;
-
-      & > button:first-child {
-        width: 100%;
-      }
     }
-  }
-
-  &__bookmarks {
-    display: flex;
-    gap: fluid(12, 6);
   }
 }
