@@ -12,7 +12,7 @@ export const bookmarkView: Record<
   BookmarkView,
   { label: string; iconName: IconName }
 > = {
-  bookmarks: { label: "В закладках", iconName: "bookmark" },
+  bookmarks: { label: "Закладки", iconName: "bookmark" },
   watching: { label: "Смотрю", iconName: "eye" },
   planned: { label: "В планах", iconName: "archive" },
   completed: { label: "Просмотрено", iconName: "check" },
