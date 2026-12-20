@@ -1,29 +1,28 @@
-import type { ReactNode } from "react"
+import { type ComponentProps } from "react"
 import classNames from "classnames"
+
+import Section from "@/shared/ui/Section"
 
 import "./AnimeSection.scss"
 
-interface AnimeSectionProps {
+type AnimeSectionProps = Pick<
+  ComponentProps<typeof Section>,
+  | "className"
+  | "id"
+  | "actions"
+  | "isTitleHidden"
+  | "isActionsHiddenOnMobile"
+  | "children"
+> & {
   title: string
-  isTitleHidden?: boolean
-  children: ReactNode
 }
 
-const AnimeSection = ({
-  title,
-  isTitleHidden,
-  children,
-}: AnimeSectionProps) => (
-  <section className="anime-section">
-    <h2
-      className={classNames("anime-section__title", {
-        "visually-hidden": isTitleHidden,
-      })}
-    >
-      {title}
-    </h2>
-    {children}
-  </section>
+const AnimeSection = ({ className, ...props }: AnimeSectionProps) => (
+  <Section
+    {...props}
+    className={classNames(className, "anime-section")}
+    hasContainer={false}
+  />
 )
 
 export default AnimeSection

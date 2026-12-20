@@ -14,6 +14,8 @@ interface SectionProps {
   description?: string
   actions?: ReactElement
   isActionsHiddenOnMobile?: boolean
+  hasContainer?: boolean
+  isTitleHidden?: boolean
   children?: ReactNode
 }
 
@@ -26,6 +28,8 @@ const Section = ({
   id,
   ariaLabelledby,
   isActionsHiddenOnMobile = false,
+  hasContainer = true,
+  isTitleHidden = false,
   children,
 }: SectionProps) => {
   const headingId = useBaseId()
@@ -33,15 +37,26 @@ const Section = ({
 
   return (
     <section
-      className={classNames(className, "section container")}
+      className={classNames(className, "section", {
+        container: hasContainer,
+      })}
       aria-labelledby={ariaLabelledby ?? (title ? headingId : undefined)}
       id={id}
     >
       {(title || description || actions) && (
-        <header className="section__header">
+        <header
+          className={classNames("section__header", {
+            "visually-hidden": isTitleHidden && !description && !actions,
+          })}
+        >
           <div className="section__info">
             {title && (
-              <TitleTag className="section__title h3" id={headingId}>
+              <TitleTag
+                className={classNames("section__title h3", {
+                  "visually-hidden": isTitleHidden,
+                })}
+                id={headingId}
+              >
                 {title}
               </TitleTag>
             )}
