@@ -3,6 +3,8 @@ interface AnimeBase {
   id: string
   title: string
   originalTitle: string
+  author: string
+  studio: string
   description: string
   ageRating: AnimeAgeRating
   genres: AnimeGenre[]
