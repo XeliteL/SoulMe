@@ -6,6 +6,11 @@
   column-gap: fluid(6, 2);
   font-size: fluid-to-laptop(18, 14);
 
+  &__stars {
+    display: flex;
+    column-gap: 2px;
+  }
+
   &__star {
     position: relative;
     display: flex;
@@ -19,17 +24,12 @@
     }
 
     &-filled {
-      --ratingViewStarClipEnd: calc(100% / 10 * var(--ratingViewValue));
+      --ratingViewStarClipEnd: clamp(0%, calc(100% / 10 * var(--ratingViewValue)), 100%);
 
       @include abs-cover;
 
       color: var(--color-turquoise-50);
-      clip-path: polygon(
-        0 0,
-        var(--ratingViewStarClipEnd) 0,
-        var(--ratingViewStarClipEnd) 100%,
-        0 100%
-      );
+      clip-path: inset(0 calc(100% - var(--ratingViewStarClipEnd)) 0 0);
     }
   }
 }
