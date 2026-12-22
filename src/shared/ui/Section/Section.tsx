@@ -8,6 +8,7 @@ import "./Section.scss"
 interface SectionProps {
   className?: string
   title?: string
+  subtitle?: string
   titleAs?: "h1" | "h2"
   id?: string
   ariaLabelledby?: string
@@ -22,6 +23,7 @@ interface SectionProps {
 const Section = ({
   className,
   title,
+  subtitle,
   titleAs = "h2",
   description,
   actions,
@@ -58,6 +60,9 @@ const Section = ({
                 id={headingId}
               >
                 {title}
+                {subtitle && (
+                  <span className="section__subtitle">{subtitle}</span>
+                )}
               </TitleTag>
             )}
             {description && (

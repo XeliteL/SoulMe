@@ -1,4 +1,4 @@
-import { type ComponentProps } from "react"
+import type { ComponentProps } from "react"
 import classNames from "classnames"
 
 import Section from "@/shared/ui/Section"
@@ -9,13 +9,13 @@ type AnimeSectionProps = Pick<
   ComponentProps<typeof Section>,
   | "className"
   | "id"
+  | "title"
+  | "subtitle"
   | "actions"
   | "isTitleHidden"
   | "isActionsHiddenOnMobile"
   | "children"
-> & {
-  title: string
-}
+>
 
 const AnimeSection = ({ className, ...props }: AnimeSectionProps) => (
   <Section

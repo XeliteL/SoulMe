@@ -11,7 +11,17 @@
   }
 
   .section__title {
-    font-size: fluid(24, 18);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: fluid(28, 22);
+    font-weight: 600;
+    color: var(--color-gray-60);
+  }
+
+  .section__subtitle {
+    font-size: fluid(18, 14);
+    font-weight: 400;
     color: var(--color-gray-60);
   }
 }
