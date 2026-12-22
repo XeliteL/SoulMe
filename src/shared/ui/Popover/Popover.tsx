@@ -139,6 +139,11 @@ const Popover = ({
             togglePanel()
           }
         }}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) {
+            openPanel()
+          }
+        }}
         onBlur={() => setIsOpen(false)}
         ref={buttonRef}
       >
