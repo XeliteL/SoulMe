@@ -1,21 +1,21 @@
 import { type RefObject, useLayoutEffect } from "react"
 
-interface UseHelpPositionProps {
+interface UsePopoverPositionProps {
   anchor: DOMRect | null
   panelRef: RefObject<HTMLSpanElement | null>
   placement: "top" | "bottom"
   isOpen: boolean
 }
 
-const GAP = 6
+const GAP = 10
 const EDGE_OFFSET = 10
 
-export const useHelpPosition = ({
+export const usePopoverPosition = ({
   anchor,
   panelRef,
   placement,
   isOpen,
-}: UseHelpPositionProps) => {
+}: UsePopoverPositionProps) => {
   useLayoutEffect(() => {
     const panel = panelRef.current
     if (!isOpen || !anchor || !panel) return
@@ -51,5 +51,11 @@ export const useHelpPosition = ({
 
     panel.style.left = `${left}px`
     panel.style.top = `${top}px`
+
+    panel.dataset.placement = showAbove ? "top" : "bottom"
+
+    const arrowX = Math.max(16, Math.min(centerX - left, width - 16))
+
+    panel.style.setProperty("--arrow-x", `${arrowX}px`)
   }, [anchor, panelRef, placement, isOpen])
 }

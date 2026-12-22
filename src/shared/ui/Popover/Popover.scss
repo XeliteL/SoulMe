@@ -1,0 +1,89 @@
+.popover {
+  position: relative;
+
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  margin: 0;
+
+  &__button {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    margin: 0;
+    border: none;
+    color: var(--color-gray-60);
+    background: transparent;
+
+    &[aria-expanded="true"] {
+      color: var(--color-turquoise-50);
+    }
+  }
+
+  &__panel {
+    position: fixed;
+    box-shadow: var(--shadow-subtle);
+    z-index: 2;
+    box-sizing: border-box;
+    width: max-content;
+    max-width: min(320px, calc(100vw - 20px));
+    overflow-wrap: anywhere;
+    display: grid;
+    gap: fluid(6, 4);
+    padding: fluid(8, 6);
+    border: var(--border);
+    border-color: var(--color-turquoise-50);
+    border-radius: var(--border-radius-m);
+    background-color: var(--color-black-08);
+    font-size: fluid(16, 14);
+    color: var(--color-white);
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -4px;
+    pointer-events: none;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+              opacity var(--transition-duration),
+              translate var(--transition-duration),
+              visibility 0s var(--transition-duration);
+    }
+
+    &--open {
+      opacity: 1;
+      visibility: visible;
+      translate: 0 0;
+      pointer-events: auto;
+      transition-delay: 0s;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: var(--arrow-x, 50%);
+      width: 10px;
+      height: 10px;
+      background-color: inherit;
+      border-top: 1px solid var(--color-turquoise-50);
+      border-left: 1px solid var(--color-turquoise-50);
+      pointer-events: none;
+    }
+
+    &[data-placement="bottom"]::before {
+      top: 0;
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &[data-placement="top"]::before {
+      bottom: 0;
+      transform: translate(-50%, 50%) rotate(225deg);
+    }
+  }
+
+  &__content {
+    max-height: calc(100dvh - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
