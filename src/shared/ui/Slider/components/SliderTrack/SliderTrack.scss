@@ -26,9 +26,7 @@
   }
 
   &__scrollbar {
-    @include abs-x;
-
-    top: calc(100% + 24px);
+    margin: 10px auto 0;
     width: 80px;
     height: 5px;
     background-color: var(--color-black-20);
@@ -42,13 +40,6 @@
   }
 
   &--characters {
-    .slider__scrollbar {
-      position: static;
-      translate: none;
-      margin-block-start: 10px;
-      margin-inline: auto;
-    }
-
     .slider__item {
       width: auto;
     }
