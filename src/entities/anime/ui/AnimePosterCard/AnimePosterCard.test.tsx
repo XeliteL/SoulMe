@@ -4,6 +4,7 @@ import type { Anime } from "../../model/types"
 import AnimePosterCard from "./AnimePosterCard"
 
 import { cleanup, render, screen, within } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 
 const film = {
   kind: "anime",
@@ -53,7 +54,8 @@ it("links the poster title and displays the anime type", () => {
   expect(screen.getByText("Фильм", { exact: true })).toBeInTheDocument()
 })
 
-it("renders the preview details and forwards its action", () => {
+it("shows preview details and the action on mouse hover", async () => {
+  const user = userEvent.setup()
   render(
     <AnimePosterCard
       {...film}
@@ -61,7 +63,10 @@ it("renders the preview details and forwards its action", () => {
     />,
   )
 
-  expect(screen.getByText("Sample Film")).toBeInTheDocument()
+  expect(screen.queryByText(film.originalTitle)).not.toBeInTheDocument()
+  await user.hover(screen.getByRole("link", { name: film.title }))
+
+  expect(await screen.findByText(film.originalTitle)).toBeInTheDocument()
   expect(screen.getByText("Описание фильма")).toBeInTheDocument()
   expect(screen.getByText("2024")).toBeInTheDocument()
   expect(screen.getByText("2ч 5мин")).toBeInTheDocument()
