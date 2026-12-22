@@ -95,16 +95,6 @@ const AnimePosterCard = ({
       closePanel()
     }
 
-    const handleScroll = (event: Event) => {
-      const target = event.target
-
-      if (target instanceof Node && panelRef.current?.contains(target)) {
-        return
-      }
-
-      closePanel()
-    }
-
     document.addEventListener("keydown", handleKeyDown)
 
     return () => {

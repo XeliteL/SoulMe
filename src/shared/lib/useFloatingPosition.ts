@@ -32,18 +32,11 @@ export const useFloatingPosition = ({
     const viewportHeight = window.innerHeight
 
     const centerX = anchor.left + anchor.width / 2
-    const centerY = anchor.top + anchor.height / 2
 
     const centeredLeft = clamp(
       centerX - width / 2,
       edgeOffset,
       viewportWidth - width - edgeOffset,
-    )
-
-    const centeredTop = clamp(
-      centerY - height / 2,
-      edgeOffset,
-      viewportHeight - height - edgeOffset,
     )
 
     const spaceAbove = anchor.top - gap - edgeOffset

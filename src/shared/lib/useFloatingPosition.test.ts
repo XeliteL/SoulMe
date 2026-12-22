@@ -16,8 +16,8 @@ describe("useFloatingPosition", () => {
     ["bottom", 140, 100, "bottom", 100, 130],
     ["top", 0, 5, "bottom", 10, 35],
     ["bottom", 280, 270, "top", 190, 220],
-    ["left", 140, 100, "left", 30, 90],
-    ["right", 140, 100, "right", 170, 90],
+    ["left", 140, 100, "left", 30, 100],
+    ["right", 140, 100, "right", 170, 100],
     ["left", 0, 5, "right", 30, 10],
     ["right", 280, 270, "left", 170, 250],
   ] as const)(

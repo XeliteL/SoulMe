@@ -70,8 +70,8 @@
     z-index: 50;
     pointer-events: none;
     transition:
-            opacity var(--transition-duration),
-            visibility 0s var(--transition-duration);
+      opacity var(--transition-duration),
+      visibility 0s var(--transition-duration);
 
     &--open {
       @include show;
