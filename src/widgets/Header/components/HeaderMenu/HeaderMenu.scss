@@ -7,7 +7,7 @@
   }
 
   @include tablet-above {
-    background-color: var(--color-black-05);
+    background-color: var(--color-black-07);
     outline: var(--border-width-s) solid var(--color-black-12);
   }
 
@@ -47,7 +47,7 @@
     &.is-active {
       font-weight: 500;
       color: var(--color-white);
-      background-color: var(--color-black-10);
+      background-color: var(--color-black-11);
     }
   }
 }
