@@ -68,7 +68,7 @@ const AnimeInfo = ({ anime }: AnimeInfoProps) => {
           </dd>
           <dt>Жанры и теги</dt>
           <dd>
-            <ExpandableChips items={items} chipSize="large" />
+            <ExpandableChips items={items} lines={3} chipSize="large" />
           </dd>
         </dl>
       </AnimeSection>
