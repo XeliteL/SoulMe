@@ -52,6 +52,7 @@ const AnimeRowCard = ({
           width={POSTER_WIDTH}
           height={POSTER_HEIGHT}
           sizes="162px"
+          quality={90}
           alt=""
         />
       </div>

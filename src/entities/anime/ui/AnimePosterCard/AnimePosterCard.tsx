@@ -39,6 +39,7 @@ const AnimePosterCard = ({
           width={POSTER_WIDTH}
           height={POSTER_HEIGHT}
           sizes="(max-width: 480px) 50vw, 240px"
+          quality={90}
           alt=""
         />
       </div>

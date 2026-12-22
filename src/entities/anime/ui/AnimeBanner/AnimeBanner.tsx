@@ -29,7 +29,7 @@ const AnimeBanner = ({
         src={imgSrc}
         fill
         sizes="100vw"
-        quality={variant === "catalog" ? 82 : undefined}
+        quality={82}
         loading={loading}
         fetchPriority={loading === "eager" ? "high" : undefined}
         alt=""

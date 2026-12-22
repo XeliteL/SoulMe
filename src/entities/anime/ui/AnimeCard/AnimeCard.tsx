@@ -64,6 +64,7 @@ const AnimeCard = ({
           width={IMAGE_WIDTH}
           height={IMAGE_HEIGHT}
           sizes="(max-width: 767px) 50vw, 20vw"
+          quality={90}
           alt=""
         />
       </div>
