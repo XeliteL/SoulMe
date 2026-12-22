@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react"
 import { Swiper } from "swiper"
-import { Autoplay, Mousewheel, Scrollbar } from "swiper/modules"
+import { A11y, Autoplay, Mousewheel, Scrollbar } from "swiper/modules"
 import type { SwiperOptions } from "swiper/types"
 
 import {
@@ -30,7 +30,7 @@ const useSwiper = ({ variant, params, slidesKey }: UseSwiperOptions) => {
       "(prefers-reduced-motion: reduce)",
     ).matches
     const instance = new Swiper(swiperEl, {
-      modules: [Autoplay, Mousewheel, Scrollbar],
+      modules: [A11y, Autoplay, Mousewheel, Scrollbar],
       ...sliderParamsByVariant[variant],
       ...(JSON.parse(paramsKey) as SwiperOptions),
       ...(isMotionReduced && { autoplay: false }),

@@ -4,6 +4,11 @@ export type SliderVariant = "default" | "banner" | "characters"
 
 const shared = {
   mousewheel: { forceToAxis: true },
+  watchSlidesProgress: true,
+  a11y: {
+    enabled: true,
+    scrollOnFocus: true,
+  },
 }
 
 export const sliderParamsByVariant = {
