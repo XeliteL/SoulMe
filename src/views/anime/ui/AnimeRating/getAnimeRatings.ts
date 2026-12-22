@@ -16,6 +16,14 @@ export const getAnimeRatings = (anime: Anime, userRating: number) => {
   if (!external) return ratings
 
   const { imdb, aniList, rottenTomatoes } = external
+  if (external.shikimori)
+    ratings.push({
+      type: "external",
+      service: "Shikimori",
+      href: `https://shikimori.one/animes/${external.shikimori.id}`,
+      value: external.shikimori.value,
+      title: "Средняя оценка на Shikimori",
+    })
   if (imdb) {
     ratings.push({
       type: "external",
@@ -26,13 +34,14 @@ export const getAnimeRatings = (anime: Anime, userRating: number) => {
     })
   }
 
-  ratings.push({
-    type: "external",
-    service: "AniList",
-    href: `https://anilist.co/anime/${aniList.id}/`,
-    value: aniList.meanScore / 10,
-    title: `Средняя оценка — ${aniList.meanScore}%`,
-  })
+  if (aniList)
+    ratings.push({
+      type: "external",
+      service: "AniList",
+      href: `https://anilist.co/anime/${aniList.id}/`,
+      value: aniList.meanScore / 10,
+      title: `Средняя оценка — ${aniList.meanScore}%`,
+    })
 
   if (rottenTomatoes) {
     const { path, critics, audience } = rottenTomatoes

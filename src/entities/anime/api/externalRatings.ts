@@ -1,5 +1,7 @@
+import { shikimoriRatings } from "./shikimoriRatings"
 interface ExternalRatings {
-  aniList: { id: number; meanScore: number }
+  shikimori?: { id: number; value: number }
+  aniList?: { id: number; meanScore: number }
   imdb?: { id: string; value: number; votes: number }
   rottenTomatoes?: { path: string; critics?: number; audience?: number }
 }
@@ -272,4 +274,9 @@ const ratings: Record<string, ExternalRatings | undefined> = {
   },
 }
 
-export const getExternalRatings = (animeId: string) => ratings[animeId]
+export const getExternalRatings = (
+  animeId: string,
+): ExternalRatings | undefined => {
+  const shikimori = shikimoriRatings[animeId]
+  return shikimori ? { shikimori } : ratings[animeId]
+}
