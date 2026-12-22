@@ -99,7 +99,7 @@ const AnimeCard = ({
                 )}
               </Badge>
             )}
-            {showRating ? (
+            {showRating && rating.reviewsCount > 0 ? (
               <Badge className="anime-card__rating-badge">
                 <RatingView
                   value={rating.value}

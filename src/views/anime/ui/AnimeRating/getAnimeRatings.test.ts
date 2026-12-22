@@ -1,6 +1,6 @@
 import { expect, it } from "vitest"
 
-import { getAnimeById } from "@/entities/anime"
+import { animeItems, getAnimeById } from "@/entities/anime"
 
 import { getAnimeRatings } from "./getAnimeRatings"
 
@@ -25,4 +25,18 @@ it("объединяет личную оценку, SoulMe и оценки се�
   expect(getAnimeRatings({ ...anime, id: "missing" }, 7)).toEqual(
     ratings.slice(0, 2),
   )
+})
+
+it("показывает оценку SoulMe у вышедших выпусков и скрывает её у анонсов", () => {
+  for (const anime of animeItems) {
+    const base = getAnimeRatings(anime, 0).find((item) => item.type === "base")
+    if (anime.status === "announced") {
+      expect(base, anime.id).toBeUndefined()
+      continue
+    }
+    expect(base, anime.id).toMatchObject({ service: "SoulMe", ...anime.rating })
+    expect(anime.rating.value, anime.id).toBeGreaterThan(0)
+    expect(anime.rating.value, anime.id).toBeLessThanOrEqual(10)
+    expect(anime.rating.reviewsCount, anime.id).toBeGreaterThan(0)
+  }
 })

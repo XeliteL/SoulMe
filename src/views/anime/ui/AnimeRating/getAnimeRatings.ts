@@ -9,9 +9,10 @@ export type RatingItem = { service: string; value: number } & (
 export const getAnimeRatings = (anime: Anime, userRating: number) => {
   const ratings: RatingItem[] = [
     { type: "user", service: "Ваша оценка", value: userRating },
-    { type: "base", service: "SoulMe", ...anime.rating },
   ]
 
+  if (anime.rating.reviewsCount > 0)
+    ratings.push({ type: "base", service: "SoulMe", ...anime.rating })
   const external = getExternalRatings(anime.id)
   if (!external) return ratings
 

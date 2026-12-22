@@ -18,7 +18,7 @@ const AnimePosterBadges = ({
 }: AnimePosterBadgesProps) => {
   return (
     <div className="anime-poster-badges">
-      {status !== "announced" && (
+      {status !== "announced" && rating.reviewsCount > 0 && (
         <Badge className="anime-poster-badges__rating" variant="accent">
           <RatingView
             value={rating.value}
