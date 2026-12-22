@@ -6,6 +6,10 @@
   border-radius: var(--animeSectionRadius, var(--border-radius-l));
   background-color: var(--color-black-09);
 
+  @include mobile {
+    gap: 4px;
+  }
+
   .section__title {
     font-size: fluid(24, 18);
     color: var(--color-gray-60);
