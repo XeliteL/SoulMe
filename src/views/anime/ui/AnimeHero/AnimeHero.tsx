@@ -1,4 +1,4 @@
-import { type Anime, AnimeBanner, heroBanners } from "@/entities/anime"
+import { type Anime, AnimeBanner, getHeroBannerSrc } from "@/entities/anime"
 import Button from "@/shared/ui/Button"
 
 import "./AnimeHero.scss"
@@ -8,14 +8,12 @@ interface AnimeHeroProps {
 }
 
 const AnimeHero = ({ anime }: AnimeHeroProps) => {
-  const banner = heroBanners.find(({ animeId }) => animeId === anime.id)
-
   return (
     <header className="anime-hero" id="player">
       <AnimeBanner
         variant="hero"
         title={anime.title}
-        imgSrc={banner?.imgSrc ?? anime.imgSrc}
+        imgSrc={getHeroBannerSrc(anime.id)}
         loading="eager"
         actions={
           <Button

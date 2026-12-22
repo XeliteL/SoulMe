@@ -1,7 +1,9 @@
-import { existsSync } from "node:fs"
+import { createHash } from "node:crypto"
+import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
+import { getHeroBannerSrc } from "../config/bannerCards"
 import { animeArcs } from "./animeArcs"
 import { animeItems } from "./animeItems"
 
@@ -50,5 +52,15 @@ it("делит каждый сериал с арками на последова
       )
       expect(arc.firstEpisode, id).toBeLessThanOrEqual(anime.episodes)
     }
+  }
+})
+
+it("у каждого выпуска свой хиро-баннер", () => {
+  const seen = new Map<string, string>()
+  for (const { id } of animeItems) {
+    const path = join(process.cwd(), "public", getHeroBannerSrc(id))
+    const hash = createHash("sha256").update(readFileSync(path)).digest("hex")
+    expect(seen.get(hash), id).toBeUndefined()
+    seen.set(hash, id)
   }
 })
