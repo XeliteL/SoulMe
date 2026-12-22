@@ -1,6 +1,7 @@
 import type { Anime } from "../model/types"
+import { franchiseReleases } from "./franchiseReleases"
 
-export const animeItems: Anime[] = [
+const initialItems: Anime[] = [
   {
     kind: "anime",
     id: "soul-eater",
@@ -47,7 +48,7 @@ export const animeItems: Anime[] = [
     status: "released",
     genres: ["music", "comedy", "slice-of-life", "school"],
     imgSrc: "/images/anime/k-on.webp",
-    episodes: 39,
+    episodes: 13,
     views: 5_300_000,
     released: {
       label: "03 Апреля 2009",
@@ -104,7 +105,7 @@ export const animeItems: Anime[] = [
     status: "ongoing",
     genres: ["shounen", "action", "adventure", "comedy"],
     imgSrc: "/images/anime/one-piece.webp",
-    episodes: 1178,
+    episodes: 1180,
     views: 20_200_000,
     released: {
       label: "20 Октября 1999",
@@ -140,7 +141,7 @@ export const animeItems: Anime[] = [
       dateTime: "1988-07-16",
     },
     rating: {
-      value: 4,
+      value: 9.5,
       reviewsCount: 6_767_670,
     },
   },
@@ -161,7 +162,7 @@ export const animeItems: Anime[] = [
     status: "released",
     genres: ["shounen", "action", "supernatural"],
     imgSrc: "/images/anime/bleach.webp",
-    episodes: 414,
+    episodes: 366,
     views: 2_100_000,
     released: {
       label: "05 Октября 2004",
@@ -189,7 +190,7 @@ export const animeItems: Anime[] = [
     status: "released",
     genres: ["fantasy", "adventure", "drama", "shounen"],
     imgSrc: "/images/anime/frieren.webp",
-    episodes: 38,
+    episodes: 28,
     views: 2_050_000,
     released: {
       label: "29 Сентября 2023",
@@ -254,7 +255,7 @@ export const animeItems: Anime[] = [
       dateTime: "2022-10-12",
     },
     rating: {
-      value: 6.8,
+      value: 9.2,
       reviewsCount: 1_000_000,
     },
   },
@@ -355,7 +356,7 @@ export const animeItems: Anime[] = [
     status: "released",
     genres: ["mecha", "sci-fi", "action", "drama", "psychological"],
     imgSrc: "/images/anime/code-geass.webp",
-    episodes: 50,
+    episodes: 25,
     views: 2_000_000,
     released: {
       label: "06 Октября 2006",
@@ -383,7 +384,7 @@ export const animeItems: Anime[] = [
     status: "released",
     genres: ["drama", "detective", "historical"],
     imgSrc: "/images/anime/the-apothecary-diaries.webp",
-    episodes: 48,
+    episodes: 24,
     views: 1_870_000,
     released: {
       label: "22 Октября 2023",
@@ -1460,7 +1461,7 @@ export const animeItems: Anime[] = [
     status: "ongoing",
     genres: ["shounen", "action", "comedy", "fantasy"],
     imgSrc: "/images/anime/black-clover-season2.webp",
-    episodes: 7,
+    episodes: 12,
     views: 850_000,
     released: {
       label: "03 Октября 2026",
@@ -1500,3 +1501,5 @@ export const animeItems: Anime[] = [
     },
   },
 ]
+
+export const animeItems: Anime[] = [...initialItems, ...franchiseReleases]
