@@ -1,3 +1,4 @@
+export { animeArcs } from "./api/animeArcs"
 export { animeItems } from "./api/animeItems"
 export { getExternalRatings } from "./api/externalRatings"
 export { getCharacters } from "./api/getCharacters"

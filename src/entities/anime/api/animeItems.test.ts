@@ -2,6 +2,7 @@ import { existsSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 
+import { animeArcs } from "./animeArcs"
 import { animeItems } from "./animeItems"
 
 describe("animeItems", () => {
@@ -36,4 +37,18 @@ it("связывает сезоны с первым выпуском сериа�
   }
   expect(byId.get("k-on-season2")?.seriesId).toBe("k-on")
   expect(byId.get("one-piece-film-1")?.seriesId).toBe("one-piece-film-1")
+})
+
+it("делит каждый сериал с арками на последовательные диапазоны с первой серии", () => {
+  for (const [id, arcs] of Object.entries(animeArcs)) {
+    const anime = animeItems.find((item) => item.id === id)
+    if (!anime || !("episodes" in anime) || !arcs) throw new Error(id)
+    expect(arcs[0]?.firstEpisode, id).toBe(1)
+    for (const [index, arc] of arcs.entries()) {
+      expect(arc.firstEpisode, id).toBeGreaterThan(
+        arcs[index - 1]?.firstEpisode ?? 0,
+      )
+      expect(arc.firstEpisode, id).toBeLessThanOrEqual(anime.episodes)
+    }
+  }
 })
