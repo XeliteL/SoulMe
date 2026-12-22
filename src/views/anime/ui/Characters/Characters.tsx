@@ -18,7 +18,7 @@ const Characters = ({ animeId }: { animeId: string }) => {
       <AnimeSection
         className="characters"
         id="characters"
-        title="Персонажи"
+        title="Персонажи франшизы"
         actions={
           <SliderNavigation variant="round-tile" hasPagination={false} />
         }

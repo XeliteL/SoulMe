@@ -40,3 +40,16 @@ describe("AnimePage", () => {
     expect(screen.getByText("SoulMe").closest("a")).toBeNull()
   })
 })
+
+it("показывает персонажей франшизы на странице второго сезона Наруто", () => {
+  const anime = getAnimeById("naruto-shippuden")
+  if (!anime) throw new Error("naruto-shippuden")
+  render(<AnimePage anime={anime} />)
+
+  const characters = within(
+    screen.getByRole("region", { name: "Персонажи франшизы" }),
+  )
+  expect(
+    characters.getByRole("img", { name: "Наруто Удзумаки" }),
+  ).toHaveAttribute("src", "/images/characters/17.webp")
+})
