@@ -1,4 +1,4 @@
-.anime-cards-badges {
+.anime-poster-badges {
   position: absolute;
   inset: 0 0 auto;
   display: flex;
@@ -9,7 +9,7 @@
     padding: fluid(6, 4) fluid(8, 6);
 
     .icon {
-      --iconSize: #{fluid(24, 20)};
+      --iconSize: 20px;
     }
   }
 
@@ -19,7 +19,7 @@
     font-size: fluid(22, 18);
 
     .icon {
-      --iconSize: #{fluid(24, 20)};
+      --iconSize: 20px;
     }
   }
 }

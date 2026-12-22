@@ -9,7 +9,7 @@ import { typeLabels } from "../../config/typeLabels"
 import { getAnimeHref } from "../../lib/getHref"
 import { getReleaseYear } from "../../lib/getReleaseYear"
 import type { Anime } from "../../model/types"
-import AnimeCardsBadges from "../AnimeCardsBadges"
+import AnimePosterBadges from "../AnimePosterBadges"
 
 import "./AnimeRowCard.scss"
 
@@ -41,7 +41,7 @@ const AnimeRowCard = ({
   return (
     <article className="anime-row-card">
       <div className="anime-row-card__image-container">
-        <AnimeCardsBadges
+        <AnimePosterBadges
           status={status}
           rating={rating}
           isFavorite={isFavorite}

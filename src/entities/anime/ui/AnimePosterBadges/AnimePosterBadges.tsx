@@ -3,23 +3,23 @@ import RatingView from "@/shared/ui/RatingView"
 
 import type { Anime } from "../../model/types"
 
-import "./AnimeCardsBadges.scss"
+import "./AnimePosterBadges.scss"
 
-interface AnimeCardsBadgesProps {
+interface AnimePosterBadgesProps {
   status: Anime["status"]
   rating: Anime["rating"]
   isFavorite?: boolean
 }
 
-const AnimeCardsBadges = ({
+const AnimePosterBadges = ({
   status,
   rating,
   isFavorite,
-}: AnimeCardsBadgesProps) => {
+}: AnimePosterBadgesProps) => {
   return (
-    <div className="anime-cards-badges">
+    <div className="anime-poster-badges">
       {status !== "announced" && (
-        <Badge className="anime-cards-badges__rating" variant="accent">
+        <Badge className="anime-poster-badges__rating" variant="accent">
           <RatingView
             value={rating.value}
             reviewsCount={rating.reviewsCount}
@@ -29,7 +29,7 @@ const AnimeCardsBadges = ({
       )}
       {isFavorite && (
         <Badge
-          className="anime-cards-badges__favorite"
+          className="anime-poster-badges__favorite"
           variant="favorite"
           iconName="heart"
           iconLabel="В избранном"
@@ -39,4 +39,4 @@ const AnimeCardsBadges = ({
   )
 }
 
-export default AnimeCardsBadges
+export default AnimePosterBadges

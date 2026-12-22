@@ -5,7 +5,7 @@ import Link from "next/link"
 import { typeLabels } from "../../config/typeLabels"
 import { getAnimeHref } from "../../lib/getHref"
 import type { Anime } from "../../model/types"
-import AnimeCardsBadges from "../AnimeCardsBadges"
+import AnimePosterBadges from "../AnimePosterBadges"
 import AnimePosterPreview from "./components/AnimePosterPreview"
 
 import "./AnimePosterCard.scss"
@@ -28,7 +28,7 @@ const AnimePosterCard = ({
   return (
     <article className="anime-poster-card">
       <div className="anime-poster-card__image-container">
-        <AnimeCardsBadges
+        <AnimePosterBadges
           status={status}
           rating={rating}
           isFavorite={isFavorite}

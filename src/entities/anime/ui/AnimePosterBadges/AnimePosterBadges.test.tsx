@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest"
 
-import AnimeCardsBadges from "./AnimeCardsBadges"
+import AnimePosterBadges from "./AnimePosterBadges"
 
 import { cleanup, render, screen } from "@testing-library/react"
 
@@ -10,9 +10,9 @@ afterEach(() => {
   cleanup()
 })
 
-describe("AnimeCardsBadges", () => {
+describe("AnimePosterBadges", () => {
   it("shows the rating of a released anime", () => {
-    render(<AnimeCardsBadges status="released" rating={rating} />)
+    render(<AnimePosterBadges status="released" rating={rating} />)
 
     expect(
       screen.getByRole("img", { name: "Оценка 8,3 из 10" }),
@@ -21,7 +21,7 @@ describe("AnimeCardsBadges", () => {
 
   it("renders no rating badge for an announced anime", () => {
     const { container } = render(
-      <AnimeCardsBadges status="announced" rating={rating} />,
+      <AnimePosterBadges status="announced" rating={rating} />,
     )
 
     expect(screen.queryByRole("img")).not.toBeInTheDocument()
@@ -30,7 +30,7 @@ describe("AnimeCardsBadges", () => {
 
   it("marks a favorite anime with a labelled heart", () => {
     const { container } = render(
-      <AnimeCardsBadges status="released" rating={rating} isFavorite />,
+      <AnimePosterBadges status="released" rating={rating} isFavorite />,
     )
 
     expect(screen.getByText("В избранном")).toHaveClass("visually-hidden")
@@ -38,14 +38,14 @@ describe("AnimeCardsBadges", () => {
   })
 
   it("does not show the heart when the anime is not a favorite", () => {
-    render(<AnimeCardsBadges status="released" rating={rating} />)
+    render(<AnimePosterBadges status="released" rating={rating} />)
 
     expect(screen.queryByText("В избранном")).not.toBeInTheDocument()
   })
 
   it("keeps the heart for an announced favorite", () => {
     const { container } = render(
-      <AnimeCardsBadges status="announced" rating={rating} isFavorite />,
+      <AnimePosterBadges status="announced" rating={rating} isFavorite />,
     )
 
     expect(screen.getByText("В избранном")).toBeInTheDocument()
