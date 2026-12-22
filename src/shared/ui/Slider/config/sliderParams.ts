@@ -89,21 +89,15 @@ export const sliderParamsByVariant = {
   },
   characters: {
     ...shared,
-    slidesPerView: "auto",
-    spaceBetween: 10,
+    breakpointsBase: "container",
     breakpoints: {
-      768: {
-        spaceBetween: 12,
-      },
-      1025: {
-        spaceBetween: 14,
-      },
-      1200: {
-        spaceBetween: 16,
-      },
-      1441: {
-        spaceBetween: 18,
-      },
+      0: { slidesPerView: 3, spaceBetween: 10 },
+      360: { slidesPerView: 4, spaceBetween: 10 },
+      480: { slidesPerView: 5, spaceBetween: 12 },
+      600: { slidesPerView: 6, spaceBetween: 12 },
+      740: { slidesPerView: 7, spaceBetween: 14 },
+      880: { slidesPerView: 8, spaceBetween: 16 },
+      1020: { slidesPerView: 9, spaceBetween: 18 },
     },
   },
 } satisfies Record<SliderVariant, SwiperOptions>
