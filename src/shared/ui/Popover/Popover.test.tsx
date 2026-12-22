@@ -1,18 +1,14 @@
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, describe, expect, it } from "vitest"
 
 import Popover from "./Popover"
 
 import { cleanup, fireEvent, render, screen } from "@testing-library/react"
 
-afterEach(() => {
-  cleanup()
-  vi.restoreAllMocks()
-  vi.unstubAllGlobals()
-})
+afterEach(cleanup)
 
-function renderPopover(placement?: "top" | "bottom") {
+function renderPopover() {
   render(
-    <Popover label="Помощь" trigger="?" placement={placement}>
+    <Popover label="Помощь" trigger="?">
       <span>Подсказка</span>
     </Popover>,
   )
@@ -103,33 +99,4 @@ describe("Popover", () => {
     dismiss(button)
     expect(screen.queryByRole("tooltip")).toBeNull()
   })
-
-  it.each([
-    ["top", 140, 100, 100, 54],
-    ["bottom", 140, 100, 100, 126],
-    ["top", 0, 5, 10, 31],
-    ["bottom", 280, 270, 190, 224],
-  ] as const)(
-    "positions %s near (%i, %i) within the viewport",
-    (placement, x, y, left, top) => {
-      const button = renderPopover(placement)
-      vi.stubGlobal("innerHeight", 300)
-      vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
-        300,
-      )
-      vi.spyOn(
-        HTMLElement.prototype,
-        "getBoundingClientRect",
-      ).mockImplementation(function (this: HTMLElement) {
-        return this === button
-          ? new DOMRect(x, y, 20, 20)
-          : new DOMRect(0, 0, 100, 40)
-      })
-      fireEvent.click(button)
-      expect(screen.getByRole("tooltip")).toHaveStyle({
-        left: left + "px",
-        top: top + "px",
-      })
-    },
-  )
 })

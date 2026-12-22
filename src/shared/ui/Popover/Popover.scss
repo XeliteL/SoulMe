@@ -45,9 +45,9 @@
 
     @media (prefers-reduced-motion: no-preference) {
       transition:
-              opacity var(--transition-duration),
-              translate var(--transition-duration),
-              visibility 0s var(--transition-duration);
+        opacity var(--transition-duration),
+        translate var(--transition-duration),
+        visibility 0s var(--transition-duration);
     }
 
     &--open {

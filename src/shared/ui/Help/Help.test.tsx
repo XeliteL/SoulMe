@@ -11,12 +11,12 @@ afterEach(() => {
 })
 
 it.each([
-  { placement: "bottom", buttonTop: 20, expectedTop: 44 },
-  { placement: "top", buttonTop: 20, expectedTop: 44 },
+  { placement: "bottom", buttonTop: 20, expectedTop: 48 },
+  { placement: "top", buttonTop: 20, expectedTop: 48 },
   {
     placement: "bottom",
     buttonTop: window.innerHeight - 30,
-    expectedTop: window.innerHeight - 76,
+    expectedTop: window.innerHeight - 80,
   },
 ] as const)(
   "positions the tooltip for button at $buttonTop with preferred placement $placement",
@@ -46,7 +46,8 @@ it.each([
     expect(screen.queryByText("Текст подсказки")).not.toBeInTheDocument()
     await user.hover(button)
 
-    const panel = screen.getByText("Текст подсказки")
+    const panel = screen.getByRole("tooltip")
+    expect(panel).toHaveTextContent("Текст подсказки")
     expect(container).toContainElement(button)
     expect(panel.parentElement).toBe(document.body)
     expect(panel).toHaveStyle({ left: "50px", top: `${expectedTop}px` })

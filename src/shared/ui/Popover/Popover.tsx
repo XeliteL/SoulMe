@@ -1,11 +1,11 @@
 "use client"
 
-import { ReactNode, useEffect, useRef, useState } from "react"
+import { type ReactNode, useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
 import classNames from "classnames"
 
 import { useBaseId } from "@/shared/lib/useBaseId"
-import { usePopoverPosition } from "@/shared/ui/Popover/lib/usePopoverPosition"
+import { useFloatingPosition } from "@/shared/lib/useFloatingPosition"
 
 import "./Popover.scss"
 
@@ -37,7 +37,7 @@ const Popover = ({
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLSpanElement>(null)
 
-  usePopoverPosition({
+  useFloatingPosition({
     anchor: anchor?.rect ?? null,
     panelRef,
     placement,
