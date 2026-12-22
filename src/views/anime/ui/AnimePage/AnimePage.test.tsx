@@ -22,7 +22,7 @@ describe("AnimePage", () => {
       anime.title,
     )
     expect(screen.getByText(anime.description)).toBeInTheDocument()
-    expect(Boolean(screen.queryByText("Сезоны и серии"))).toBe(series)
+    expect(Boolean(screen.queryByText("Серии"))).toBe(series)
     expect(Boolean(screen.queryByText("Длительность"))).toBe(duration)
   })
 
