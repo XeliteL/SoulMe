@@ -5,6 +5,7 @@ import AnimeHero from "../AnimeHero"
 import AnimeInfo from "../AnimeInfo"
 import Characters from "../Characters"
 import Description from "../Description"
+import Related from "../Related"
 import Reviews from "../Reviews"
 import Seasons from "../Seasons"
 
@@ -19,9 +20,10 @@ const AnimePage = ({ anime }: AnimePageProps) => (
     <AnimeHero anime={anime} />
     <div className="anime-page__body">
       <div className="anime-page__content">
-        {"episodes" in anime && <Seasons episodes={anime.episodes} />}
+        <Seasons anime={anime} />
         <Description text={anime.description} />
         <Characters animeId={anime.id} />
+        <Related anime={anime} />
         <Reviews />
       </div>
       <div className="anime-page__info">
