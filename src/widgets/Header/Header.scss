@@ -27,8 +27,7 @@
 
   @supports not (animation-timeline: scroll()) {
     transition-duration: var(--transition-duration-longer);
-    transition-property:
-      padding-block, background-color, box-shadow;
+    transition-property: padding-block, background-color, box-shadow;
 
     &.is-scrolled {
       @include scrolled;
