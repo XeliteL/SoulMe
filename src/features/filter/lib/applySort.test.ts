@@ -6,6 +6,9 @@ import { applySort } from "./applySort"
 
 const base = {
   kind: "anime",
+  franchiseId: "test",
+  seriesId: "test",
+  seasonNumber: 1,
   author: "Автор",
   studio: "Студия",
   originalTitle: "",

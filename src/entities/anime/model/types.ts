@@ -4,6 +4,9 @@ interface AnimeBase {
   title: string
   originalTitle: string
   author: string
+  franchiseId: string
+  seriesId: string
+  seasonNumber: number
   studio: string
   description: string
   ageRating: AnimeAgeRating

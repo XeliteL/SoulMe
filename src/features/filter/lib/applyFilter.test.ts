@@ -7,6 +7,9 @@ import { applyFilter } from "./applyFilter"
 
 const base = {
   kind: "anime",
+  franchiseId: "test",
+  seriesId: "test",
+  seasonNumber: 1,
   author: "Автор",
   studio: "Студия",
   title: "",

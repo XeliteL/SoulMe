@@ -9,6 +9,9 @@ import { cleanup, render, screen, within } from "@testing-library/react"
 vi.mock("@/entities/anime/api/animeItems", () => {
   const base = {
     kind: "anime",
+    franchiseId: "test",
+    seriesId: "test",
+    seasonNumber: 1,
     author: "Автор",
     studio: "Студия",
     ageRating: "pg-13",

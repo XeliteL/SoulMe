@@ -4,6 +4,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "soul-eater",
+    franchiseId: "soul-eater",
+    seriesId: "soul-eater",
+    seasonNumber: 1,
     title: "Пожиратель душ",
     originalTitle: "Soul Eater",
     author: "Ацуси Окубо",
@@ -30,6 +33,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "k-on",
+    franchiseId: "k-on",
+    seriesId: "k-on",
+    seasonNumber: 1,
     title: "Кэйон!",
     originalTitle: "K-On!",
     author: "Kakifly",
@@ -55,6 +61,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "gurren-lagann",
+    franchiseId: "gurren-lagann",
+    seriesId: "gurren-lagann",
+    seasonNumber: 1,
     title: "Гуррен-лаганн",
     originalTitle: "Tengen Toppa Gurren Lagann",
     author: "Кадзуки Накасима",
@@ -81,6 +90,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "one-piece",
+    franchiseId: "one-piece",
+    seriesId: "one-piece",
+    seasonNumber: 1,
     title: "Ванпис",
     originalTitle: "One Piece",
     author: "Эйитиро Ода",
@@ -107,6 +119,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "akira",
+    franchiseId: "akira",
+    seriesId: "akira",
+    seasonNumber: 1,
     title: "Акира",
     originalTitle: "Akira",
     author: "Кацухиро Отомо",
@@ -132,6 +147,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "bleach",
+    franchiseId: "bleach",
+    seriesId: "bleach",
+    seasonNumber: 1,
     title: "Блич",
     originalTitle: "Bleach",
     author: "Тайто Кубо",
@@ -157,6 +175,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "frieren",
+    franchiseId: "frieren",
+    seriesId: "frieren",
+    seasonNumber: 1,
     title: "Фрирен, провожающая в последний путь",
     originalTitle: "Sousou no Frieren",
     author: "Канэхито Ямада",
@@ -183,6 +204,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "bocchi-the-rock",
+    franchiseId: "bocchi-the-rock",
+    seriesId: "bocchi-the-rock",
+    seasonNumber: 1,
     title: "Рок-тихоня!",
     originalTitle: "Bocchi the Rock!",
     author: "Аки Хамадзи",
@@ -209,6 +233,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "chainsaw-man",
+    franchiseId: "chainsaw-man",
+    seriesId: "chainsaw-man",
+    seasonNumber: 1,
     title: "Человек-бензопила",
     originalTitle: "Chainsaw Man",
     author: "Тацуки Фудзимото",
@@ -234,6 +261,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "chainsaw-man-reze",
+    franchiseId: "chainsaw-man",
+    seriesId: "chainsaw-man-reze",
+    seasonNumber: 1,
     title: "Человек-бензопила - Фильм: Арка Резе",
     originalTitle: "Chainsaw Man Movie: Reze-hen",
     author: "Тацуки Фудзимото",
@@ -260,6 +290,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "chainsaw-man-assassins",
+    franchiseId: "chainsaw-man",
+    seriesId: "chainsaw-man",
+    seasonNumber: 2,
     title: "Человек-бензопила: Арка ассасинов",
     originalTitle: "Chainsaw Man: Shikaku-hen",
     author: "Тацуки Фудзимото",
@@ -280,6 +313,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "konosuba-season2-ova",
+    franchiseId: "konosuba",
+    seriesId: "konosuba-season2-ova",
+    seasonNumber: 2,
     title: "Богиня благословляет этот прекрасный мир 2 — OVA",
     originalTitle: "Kono Subarashii Sekai ni Shukufuku wo! 2 OVA",
     author: "Нацумэ Акацуки",
@@ -305,6 +341,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "code-geass",
+    franchiseId: "code-geass",
+    seriesId: "code-geass",
+    seasonNumber: 1,
     title: "Код Гиасс",
     originalTitle: "Code Geass: Hangyaku no Lelouch",
     author: "Горо Танигути, Итиро Окоти",
@@ -330,6 +369,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "the-apothecary-diaries",
+    franchiseId: "the-apothecary-diaries",
+    seriesId: "the-apothecary-diaries",
+    seasonNumber: 1,
     title: "Монолог фармацевта",
     originalTitle: "Kusuriya no Hitorigoto",
     author: "Нацу Хюга",
@@ -355,6 +397,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "5-centimeters-per-second",
+    franchiseId: "5-centimeters-per-second",
+    seriesId: "5-centimeters-per-second",
+    seasonNumber: 1,
     title: "5 сантиметров в секунду",
     originalTitle: "Byousoku 5 Centimeter",
     author: "Макото Синкай",
@@ -380,6 +425,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "another",
+    franchiseId: "another",
+    seriesId: "another",
+    seasonNumber: 1,
     title: "Иная",
     originalTitle: "Another",
     author: "Юкито Аяцудзи",
@@ -405,6 +453,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "beck",
+    franchiseId: "beck",
+    seriesId: "beck",
+    seasonNumber: 1,
     title: "Бек",
     originalTitle: "Beck: Mongolian Chop Squad",
     author: "Харольд Сакуиси",
@@ -430,6 +481,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "berserk",
+    franchiseId: "berserk",
+    seriesId: "berserk",
+    seasonNumber: 1,
     title: "Берсерк",
     originalTitle: "Kenpuu Denki Berserk",
     author: "Кэнтаро Миура",
@@ -455,6 +509,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "bungo-stray-dogs",
+    franchiseId: "bungo-stray-dogs",
+    seriesId: "bungo-stray-dogs",
+    seasonNumber: 1,
     title: "Великий из бродячих псов",
     originalTitle: "Bungou Stray Dogs",
     author: "Кафка Асагири",
@@ -480,6 +537,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "bunny-girl-senpai",
+    franchiseId: "bunny-girl-senpai",
+    seriesId: "bunny-girl-senpai",
+    seasonNumber: 1,
     title: "Этот глупый свин не понимает мечту девочки-зайки",
     originalTitle: "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
     author: "Хадзимэ Камосида",
@@ -505,6 +565,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "chuunibyou",
+    franchiseId: "chuunibyou",
+    seriesId: "chuunibyou",
+    seasonNumber: 1,
     title: "Чудачества любви не помеха!",
     originalTitle: "Chuunibyou demo Koi ga Shitai!",
     author: "Торако",
@@ -530,6 +593,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "clannad-after-story",
+    franchiseId: "clannad",
+    seriesId: "clannad",
+    seasonNumber: 2,
     title: "Кланнад: Продолжение истории",
     originalTitle: "Clannad: After Story",
     author: "Key",
@@ -555,6 +621,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "dandadan",
+    franchiseId: "dandadan",
+    seriesId: "dandadan",
+    seasonNumber: 1,
     title: "Дандадан",
     originalTitle: "Dandadan",
     author: "Юкинобу Тацу",
@@ -580,6 +649,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "death-note",
+    franchiseId: "death-note",
+    seriesId: "death-note",
+    seasonNumber: 1,
     title: "Тетрадь смерти",
     originalTitle: "Death Note",
     author: "Цугуми Оба",
@@ -611,6 +683,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "delicious-in-dungeon",
+    franchiseId: "delicious-in-dungeon",
+    seriesId: "delicious-in-dungeon",
+    seasonNumber: 1,
     title: "Подземелье вкусностей",
     originalTitle: "Dungeon Meshi",
     author: "Рёко Куи",
@@ -636,6 +711,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "devilman-crybaby",
+    franchiseId: "devilman-crybaby",
+    seriesId: "devilman-crybaby",
+    seasonNumber: 1,
     title: "Человек-дьявол: Плакса",
     originalTitle: "Devilman: Crybaby",
     author: "Го Нагаи",
@@ -661,6 +739,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "fruits-basket",
+    franchiseId: "fruits-basket",
+    seriesId: "fruits-basket",
+    seasonNumber: 1,
     title: "Корзинка фруктов",
     originalTitle: "Fruits Basket (2019)",
     author: "Нацуки Такая",
@@ -686,6 +767,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "ghost-in-the-shell",
+    franchiseId: "ghost-in-the-shell",
+    seriesId: "ghost-in-the-shell",
+    seasonNumber: 1,
     title: "Призрак в доспехах",
     originalTitle: "Koukaku Kidoutai",
     author: "Масамунэ Сиро",
@@ -711,6 +795,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "goblin-slayer",
+    franchiseId: "goblin-slayer",
+    seriesId: "goblin-slayer",
+    seasonNumber: 1,
     title: "Убийца гоблинов",
     originalTitle: "Goblin Slayer",
     author: "Кумо Кагю",
@@ -736,6 +823,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "grand-blue",
+    franchiseId: "grand-blue",
+    seriesId: "grand-blue",
+    seasonNumber: 1,
     title: "Необъятный океан",
     originalTitle: "Grand Blue",
     author: "Кэндзи Иноу",
@@ -761,6 +851,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "hellsing-ultimate",
+    franchiseId: "hellsing-ultimate",
+    seriesId: "hellsing-ultimate",
+    seasonNumber: 1,
     title: "Хеллсинг: Война с нечистью",
     originalTitle: "Hellsing Ultimate",
     author: "Кота Хирано",
@@ -786,6 +879,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "higurashi",
+    franchiseId: "higurashi",
+    seriesId: "higurashi",
+    seasonNumber: 1,
     title: "Когда плачут цикады",
     originalTitle: "Higurashi no Naku Koro ni",
     author: "Ryukishi07",
@@ -811,6 +907,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "howls-moving-castle",
+    franchiseId: "howls-moving-castle",
+    seriesId: "howls-moving-castle",
+    seasonNumber: 1,
     title: "Ходячий замок",
     originalTitle: "Howl no Ugoku Shiro",
     author: "Диана Уинн Джонс",
@@ -836,6 +935,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "kaguya-sama",
+    franchiseId: "kaguya-sama",
+    seriesId: "kaguya-sama",
+    seasonNumber: 1,
     title: "Госпожа Кагуя: в любви как на войне",
     originalTitle: "Kaguya-sama wa Kokurasetai: Tensai-tachi no Renai Zunousen",
     author: "Ака Акасака",
@@ -861,6 +963,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "kamisama-kiss",
+    franchiseId: "kamisama-kiss",
+    seriesId: "kamisama-kiss",
+    seasonNumber: 1,
     title: "Очень приятно, Бог",
     originalTitle: "Kamisama Hajimemashita",
     author: "Джульетта Судзуки",
@@ -886,6 +991,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "konosuba",
+    franchiseId: "konosuba",
+    seriesId: "konosuba",
+    seasonNumber: 1,
     title: "Богиня благословляет этот прекрасный мир",
     originalTitle: "Kono Subarashii Sekai ni Shukufuku wo!",
     author: "Нацумэ Акацуки",
@@ -911,6 +1019,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "monster",
+    franchiseId: "monster",
+    seriesId: "monster",
+    seasonNumber: 1,
     title: "Монстр",
     originalTitle: "Monster",
     author: "Наоки Урасава",
@@ -936,6 +1047,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "mushoku-tensei",
+    franchiseId: "mushoku-tensei",
+    seriesId: "mushoku-tensei",
+    seasonNumber: 1,
     title: "Реинкарнация безработного",
     originalTitle: "Mushoku Tensei: Isekai Ittara Honki Dasu",
     author: "Рифудзин на Магонотэ",
@@ -961,6 +1075,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "my-dress-up-darling",
+    franchiseId: "my-dress-up-darling",
+    seriesId: "my-dress-up-darling",
+    seasonNumber: 1,
     title: "Эта фарфоровая кукла влюбилась",
     originalTitle: "Sono Bisque Doll wa Koi wo Suru",
     author: "Синъити Фукуда",
@@ -986,6 +1103,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "nana",
+    franchiseId: "nana",
+    seriesId: "nana",
+    seasonNumber: 1,
     title: "Нана",
     originalTitle: "Nana",
     author: "Ай Ядзава",
@@ -1011,6 +1131,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "natsume-yuujinchou",
+    franchiseId: "natsume-yuujinchou",
+    seriesId: "natsume-yuujinchou",
+    seasonNumber: 1,
     title: "Тетрадь дружбы Нацумэ",
     originalTitle: "Natsume Yuujinchou",
     author: "Юки Мидорикава",
@@ -1036,6 +1159,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "one-punch-man",
+    franchiseId: "one-punch-man",
+    seriesId: "one-punch-man",
+    seasonNumber: 1,
     title: "Ванпанчмен",
     originalTitle: "One Punch Man",
     author: "ONE",
@@ -1061,6 +1187,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "overlord",
+    franchiseId: "overlord",
+    seriesId: "overlord",
+    seasonNumber: 1,
     title: "Повелитель",
     originalTitle: "Overlord",
     author: "Куганэ Маруяма",
@@ -1086,6 +1215,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "plastic-memories",
+    franchiseId: "plastic-memories",
+    seriesId: "plastic-memories",
+    seasonNumber: 1,
     title: "Пластиковые воспоминания",
     originalTitle: "Plastic Memories",
     author: "Наотака Хаяси",
@@ -1111,6 +1243,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "psycho-pass",
+    franchiseId: "psycho-pass",
+    seriesId: "psycho-pass",
+    seasonNumber: 1,
     title: "Психопаспорт",
     originalTitle: "Psycho-Pass",
     author: "Гэн Уробути",
@@ -1136,6 +1271,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "re-zero",
+    franchiseId: "re-zero",
+    seriesId: "re-zero",
+    seasonNumber: 1,
     title: "Re:Zero. Жизнь с нуля в альтернативном мире",
     originalTitle: "Re:Zero kara Hajimeru Isekai Seikatsu",
     author: "Таппэй Нагацуки",
@@ -1161,6 +1299,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "sound-euphonium",
+    franchiseId: "sound-euphonium",
+    seriesId: "sound-euphonium",
+    seasonNumber: 1,
     title: "Звучи, эуфониум!",
     originalTitle: "Hibike! Euphonium",
     author: "Аяно Такэда",
@@ -1186,6 +1327,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "spy-x-family",
+    franchiseId: "spy-x-family",
+    seriesId: "spy-x-family",
+    seasonNumber: 1,
     title: "Семья шпиона",
     originalTitle: "Spy x Family",
     author: "Тацуя Эндо",
@@ -1211,6 +1355,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "tokyo-ghoul",
+    franchiseId: "tokyo-ghoul",
+    seriesId: "tokyo-ghoul",
+    seasonNumber: 1,
     title: "Токийский гуль",
     originalTitle: "Tokyo Ghoul",
     author: "Суи Исида",
@@ -1243,6 +1390,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "toradora",
+    franchiseId: "toradora",
+    seriesId: "toradora",
+    seasonNumber: 1,
     title: "Торадора!",
     originalTitle: "Toradora!",
     author: "Ююко Такэмия",
@@ -1268,6 +1418,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "violet-evergarden",
+    franchiseId: "violet-evergarden",
+    seriesId: "violet-evergarden",
+    seasonNumber: 1,
     title: "Вайолет Эвергарден",
     originalTitle: "Violet Evergarden",
     author: "Кана Акацуки",
@@ -1293,6 +1446,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "black-clover-season2",
+    franchiseId: "black-clover",
+    seriesId: "black-clover",
+    seasonNumber: 2,
     title: "Чёрный клевер 2",
     originalTitle: "Black Clover 2nd Season",
     author: "Юки Табата",
@@ -1318,6 +1474,9 @@ export const animeItems: Anime[] = [
   {
     kind: "anime",
     id: "k-on-live-house",
+    franchiseId: "k-on",
+    seriesId: "k-on-live-house",
+    seasonNumber: 1,
     title: "Кэйон! Лайв-хаус!",
     originalTitle: "K-On!: Live House!",
     author: "Kakifly",
